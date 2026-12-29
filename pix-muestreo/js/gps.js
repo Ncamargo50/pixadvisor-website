@@ -16,19 +16,6 @@ class GPSNavigator {
     this._trackPointsSinceFlush = 0;
     this.accuracy = null;
 
-    // Kalman filter state for position smoothing
-    this.kalman = {
-      lat: null, lng: null,
-      variance: 1,
-      // Dynamic process noise — ADAPTIVE based on movement
-      // Base value: ~3m movement between readings (in degree² ≈ (3m / 111000m/deg)² ≈ 7e-10)
-      // But we boost when speed detected → up to 100x for fast walking/driving
-      baseProcessNoise: 0.000001,
-      processNoise: 0.000001,
-      initialized: false,
-      lastTimestamp: 0
-    };
-
     // GPS warm-up detection
     this.warmupReadings = [];
     this.isWarmedUp = false;
@@ -50,6 +37,35 @@ class GPSNavigator {
     // Populated from Android GNSSBridge via JavascriptInterface
     this.nativeGNSS = null;      // { satellites, dop, quality, available }
     this._gnssPollingId = null;
+
+    // v3.20: lecturas directas del receptor (AndroidGNSS.getFixes). La ubicación del WebView
+    // mezcla wifi, antenas y sensores; queda como respaldo si el receptor no responde.
+    this.filtro = new PixPrecision.FiltroNav();
+    this.filtroActivo = true;
+    this._oyentes = new Set();
+    this._seqNativo = 0;
+    this._ultimoNativo = 0;
+    this._fijosId = null;
+  }
+
+  _hayNativo() { return typeof window !== 'undefined' && window.AndroidGNSS && typeof window.AndroidGNSS.getFixes === 'function'; }
+
+  _sondearFijos() {
+    let l;
+    try { l = JSON.parse(window.AndroidGNSS.getFixes(this._seqNativo) || '[]'); } catch (_) { return; }
+    for (const f of l) {
+      this._seqNativo = f.seq;
+      if (f.ageMs > 5000) continue;                       // quedó de antes de apagar la pantalla
+      this._ultimoNativo = Date.now();
+      this._procesar({ coords: { latitude: f.lat, longitude: f.lng, accuracy: f.acc, altitude: f.alt ?? null,
+        speed: f.speed ?? null, heading: f.bearing ?? null }, timestamp: f.t }, f.mock ? 'externo' : 'receptor');
+    }
+  }
+
+  /** Posición recibida hace poco. Una vieja pondría la muestra donde el técnico estuvo antes. */
+  posicionFresca(maxMs = 10000) {
+    const p = this.currentPosition;
+    return p && isFinite(p.lat) && isFinite(p.lng) && Date.now() - p.recibido <= maxMs ? p : null;
   }
 
   // Start watching position
@@ -63,82 +79,10 @@ class GPSNavigator {
     // Start native GNSS polling if Android bridge is available
     this._startNativeGNSSPolling();
 
+    if (this._hayNativo() && !this._fijosId) this._fijosId = setInterval(() => this._sondearFijos(), 400);
+
     this.watchId = navigator.geolocation.watchPosition(
-      pos => {
-        // Check GPS warm-up status
-        this._checkWarmup(pos.coords.accuracy);
-
-        // Estimate speed from position delta (more reliable than GPS speed on WebView)
-        this._estimateSpeed(pos.coords.latitude, pos.coords.longitude, pos.timestamp);
-
-        // Adapt Kalman process noise based on movement
-        this._adaptProcessNoise(pos.coords.speed, pos.timestamp);
-
-        // Apply Kalman filter for position smoothing
-        const smoothed = this._kalmanUpdate(
-          { lat: pos.coords.latitude, lng: pos.coords.longitude },
-          pos.coords.accuracy,
-          pos.timestamp
-        );
-
-        this.currentPosition = {
-          lat: smoothed.lat,
-          lng: smoothed.lng,
-          accuracy: pos.coords.accuracy, // keep raw accuracy for display
-          altitude: pos.coords.altitude,
-          speed: this.speed,             // use our computed speed (more reliable)
-          gpsSpeed: pos.coords.speed,    // keep raw GPS speed too
-          heading: pos.coords.heading,
-          timestamp: pos.timestamp,
-          raw: { lat: pos.coords.latitude, lng: pos.coords.longitude }
-        };
-        this.accuracy = pos.coords.accuracy;
-
-        // Check position stabilization
-        this._checkStabilization();
-
-        // Record track
-        if (this.isTracking) {
-          this.trackPositions.push({
-            lat: smoothed.lat,
-            lng: smoothed.lng,
-            accuracy: pos.coords.accuracy,
-            timestamp: pos.timestamp
-          });
-          // v3.18.0: incremental flush. Hand a snapshot to the host every
-          // TRACK_FLUSH_EVERY points so a long jornada doesn't lose hours
-          // of GPS log on a hard kill. We don't clear the in-memory array
-          // (the map needs it for live rendering); the host upserts to
-          // IndexedDB under a stable key keyed by the current fieldId.
-          this._trackPointsSinceFlush++;
-          if (this._trackPointsSinceFlush >= this.TRACK_FLUSH_EVERY) {
-            this._trackPointsSinceFlush = 0;
-            if (typeof this.onTrackChunkReady === 'function') {
-              try { this.onTrackChunkReady(this.trackPositions.slice()); }
-              catch (e) { console.warn('[GPS] track flush callback failed:', e.message); }
-            }
-          }
-        }
-
-        // Calculate distance to target
-        if (this.targetPoint) {
-          const dist = this.distanceTo(
-            smoothed.lat, smoothed.lng,
-            this.targetPoint.lat, this.targetPoint.lng
-          );
-          const bearing = this.bearingTo(
-            smoothed.lat, smoothed.lng,
-            this.targetPoint.lat, this.targetPoint.lng
-          );
-          if (this.onDistanceUpdate) {
-            this.onDistanceUpdate(dist, bearing);
-          }
-        }
-
-        if (this.onPositionUpdate) {
-          this.onPositionUpdate(this.currentPosition);
-        }
-      },
+      pos => { if (Date.now() - this._ultimoNativo > 5000) this._procesar(pos, 'navegador'); },
       err => {
         // v3.18.2: log + callback only. DO NOT clearWatch + re-arm — that
         // approach (in v3.18.1) reset the OS GPS warm-up state on every
@@ -155,7 +99,7 @@ class GPSNavigator {
       },
       {
         enableHighAccuracy: true,
-        maximumAge: 2000,     // Allow up to 2s cached readings — reduces jitter
+        maximumAge: 0,        // sin lecturas guardadas: atrasaban la flecha
         // v3.18.2: bumped to 60s. Cold-fix on a phone without A-GPS / cell
         // triangulation routinely takes 30-60s. The original 10s was so
         // short it produced an immediate TIMEOUT on every cold start. With
@@ -165,8 +109,88 @@ class GPSNavigator {
     );
   }
 
+  _procesar(pos, fuente) {
+    if (!isFinite(pos.coords.latitude) || !isFinite(pos.coords.longitude) || !(pos.coords.accuracy > 0)) return;
+    for (const f of this._oyentes) f(pos, fuente);
+    // Check GPS warm-up status
+    this._checkWarmup(pos.coords.accuracy);
+
+    // Estimate speed from position delta (more reliable than GPS speed on WebView)
+    // La velocidad del receptor es Doppler (≈0,1 m/s); restar posiciones es mucho más ruidoso.
+    if (pos.coords.speed != null && isFinite(pos.coords.speed)) {
+      this.speed = this.speed * 0.4 + pos.coords.speed * 0.6;
+      this.isMoving = this.speed > 0.5;
+    } else {
+      this._estimateSpeed(pos.coords.latitude, pos.coords.longitude, pos.timestamp);
+    }
+
+    const crudo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    const smoothed = this.filtroActivo ? this.filtro.paso(crudo, pos.coords.accuracy, pos.timestamp, !this.isMoving) : crudo;
+
+    this.currentPosition = {
+      lat: smoothed.lat,
+      lng: smoothed.lng,
+      accuracy: pos.coords.accuracy, // keep raw accuracy for display
+      altitude: pos.coords.altitude,
+      speed: this.speed,             // use our computed speed (more reliable)
+      gpsSpeed: pos.coords.speed,    // keep raw GPS speed too
+      heading: pos.coords.heading,
+      timestamp: pos.timestamp,
+      recibido: Date.now(),
+      fuente,
+      raw: { lat: pos.coords.latitude, lng: pos.coords.longitude }
+    };
+    this.accuracy = pos.coords.accuracy;
+
+    // Check position stabilization
+    this._checkStabilization();
+
+    // Record track
+    if (this.isTracking) {
+      this.trackPositions.push({
+        lat: smoothed.lat,
+        lng: smoothed.lng,
+        accuracy: pos.coords.accuracy,
+        timestamp: pos.timestamp
+      });
+      // v3.18.0: incremental flush. Hand a snapshot to the host every
+      // TRACK_FLUSH_EVERY points so a long jornada doesn't lose hours
+      // of GPS log on a hard kill. We don't clear the in-memory array
+      // (the map needs it for live rendering); the host upserts to
+      // IndexedDB under a stable key keyed by the current fieldId.
+      this._trackPointsSinceFlush++;
+      if (this._trackPointsSinceFlush >= this.TRACK_FLUSH_EVERY) {
+        this._trackPointsSinceFlush = 0;
+        if (typeof this.onTrackChunkReady === 'function') {
+          try { this.onTrackChunkReady(this.trackPositions.slice()); }
+          catch (e) { console.warn('[GPS] track flush callback failed:', e.message); }
+        }
+      }
+    }
+
+    // Calculate distance to target
+    if (this.targetPoint) {
+      const dist = this.distanceTo(
+        smoothed.lat, smoothed.lng,
+        this.targetPoint.lat, this.targetPoint.lng
+      );
+      const bearing = this.bearingTo(
+        smoothed.lat, smoothed.lng,
+        this.targetPoint.lat, this.targetPoint.lng
+      );
+      if (this.onDistanceUpdate) {
+        this.onDistanceUpdate(dist, bearing);
+      }
+    }
+
+    if (this.onPositionUpdate) {
+      this.onPositionUpdate(this.currentPosition);
+    }
+  }
+
   // Stop watching
   stopWatch() {
+    if (this._fijosId) { clearInterval(this._fijosId); this._fijosId = null; }
     if (this.watchId !== null) {
       navigator.geolocation.clearWatch(this.watchId);
       this.watchId = null;
@@ -275,213 +299,36 @@ class GPSNavigator {
   }
 
   // ═══════════════════════════════════════════════════════════
-  // ADAPTIVE KALMAN - Adjusts process noise based on movement
-  // ═══════════════════════════════════════════════════════════
-
-  _adaptProcessNoise(gpsSpeed, timestamp) {
-    // Use our estimated speed (more reliable on WebView) or GPS speed as fallback
-    const speed = this.speed || (gpsSpeed != null ? gpsSpeed : 0);
-
-    // Convert speed to degree-movement per second
-    // 1 m/s = ~0.000009 degrees/sec (at equator)
-    const degPerSec = speed / 111000;
-
-    // Time since last reading
-    const dt = this.kalman.lastTimestamp ? (timestamp - this.kalman.lastTimestamp) / 1000 : 1;
-
-    // Process noise = expected position change variance
-    // When moving: high noise → filter follows raw GPS closely
-    // When still: low noise → filter smooths aggressively
-    if (this.isMoving) {
-      // Moving: trust new readings more — noise proportional to distance traveled
-      const expectedMove = degPerSec * dt;
-      this.kalman.processNoise = Math.max(expectedMove * expectedMove * 4, 0.000001);
-    } else {
-      // Standing still: smooth very aggressively — nearly frozen
-      // Only ~0.3m drift per update to minimize jitter
-      this.kalman.processNoise = 0.00000002;
-    }
-
-    this.kalman.lastTimestamp = timestamp;
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // POINT AVERAGING - Mejora la precisión promediando lecturas
+  // CAPTURA DEL PUNTO
   // ═══════════════════════════════════════════════════════════
 
   /**
-   * Toma múltiples lecturas GPS y las promedia para mejorar precisión.
-   * En un celular Android con GPS dual-band puede bajar de ±5m a ±1-2m.
-   *
-   * @param {number} samples - Cantidad de lecturas (default 10)
-   * @param {number} intervalMs - Intervalo entre lecturas en ms (default 1500)
-   * @param {function} onProgress - Callback(samplesTaken, totalSamples, currentAccuracy)
-   * @param {object} [opts]
-   * @param {number} [opts.maxWaitMs=GPSNavigator.AVG_MAX_WAIT_MS] - Tiempo máximo total.
-   *        Antes era `samples*intervalMs + 15000` (30 s con 10 lecturas) mientras
-   *        app.js carreraba con un timeout externo de 15 s → el promedio seguía
-   *        corriendo (watchPosition vivo) después de que la UI ya había caído al
-   *        fallback. Ahora el llamador pasa un único presupuesto de tiempo.
-   * @param {number} [opts.maxAcceptableAccuracy=GPSNavigator.MAX_ACCEPTABLE_ACCURACY_M]
-   *        Umbral de precisión (m) para aceptar una lectura. Mismo umbral que
-   *        aplica app.js al fallback de lectura simple.
-   * @returns {Promise<{lat, lng, accuracy, samples, avgAccuracy}>}
+   * Mide el punto con el técnico quieto y devuelve posición + precisión honesta.
+   * Si se mueve, empieza de nuevo. Termina al llegar a `samples` lecturas con la precisión
+   * pedida; si no la alcanza, espera solo mientras mejore y nunca más de `maxWaitMs`.
    */
-  async averagePosition(samples = 10, intervalMs = 1500, onProgress = null, opts = {}) {
-    this._avgCompleted = false; // A2: Reset guard flag
+  averagePosition(samples = 15, _intervalMs = 1000, onProgress = null, opts = {}) {
     return new Promise((resolve, reject) => {
-      const readings = [];
-      let watchId = null;
-      let timeoutId = null;
-      const maxWait = Number.isFinite(opts.maxWaitMs) && opts.maxWaitMs > 0
-        ? opts.maxWaitMs
-        : GPSNavigator.AVG_MAX_WAIT_MS; // timeout total (default 20 s)
-
-      // Filtro: solo aceptar lecturas con accuracy <= umbral (default 20 m)
-      const maxAcceptableAccuracy = Number.isFinite(opts.maxAcceptableAccuracy) && opts.maxAcceptableAccuracy > 0
-        ? opts.maxAcceptableAccuracy
-        : GPSNavigator.MAX_ACCEPTABLE_ACCURACY_M;
-
-      // Use maximumAge: 0 for averaging — we need FRESH readings only
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const acc = pos.coords.accuracy;
-
-          // Solo aceptar lecturas con buena precisión
-          if (acc <= maxAcceptableAccuracy) {
-            readings.push({
-              lat: pos.coords.latitude,
-              lng: pos.coords.longitude,
-              accuracy: acc,
-              altitude: pos.coords.altitude,
-              timestamp: pos.timestamp
-            });
-
-            if (onProgress) {
-              onProgress(readings.length, samples, acc);
-            }
-          }
-
-          if (readings.length >= samples && !this._avgCompleted) {
-            this._avgCompleted = true; // A2: Guard against double-resolve
-            navigator.geolocation.clearWatch(watchId);
-            clearTimeout(timeoutId);
-
-            // ── Outlier rejection: reject readings >2 std deviations from median ──
-            const sortedLats = readings.map(r => r.lat).sort((a, b) => a - b);
-            const sortedLngs = readings.map(r => r.lng).sort((a, b) => a - b);
-            const medianLat = sortedLats[Math.floor(sortedLats.length / 2)];
-            const medianLng = sortedLngs[Math.floor(sortedLngs.length / 2)];
-
-            // Compute distances from median and standard deviation
-            const distsFromMedian = readings.map(r => this.distanceTo(medianLat, medianLng, r.lat, r.lng));
-            const meanDist = distsFromMedian.reduce((s, d) => s + d, 0) / distsFromMedian.length;
-            const distStdDev = Math.sqrt(distsFromMedian.reduce((s, d) => s + (d - meanDist) ** 2, 0) / distsFromMedian.length);
-            const outlierThreshold = meanDist + 2 * distStdDev;
-
-            // Filter out outliers (keep at least 3 readings)
-            let filtered = readings.filter((r, i) => distsFromMedian[i] <= outlierThreshold);
-            if (filtered.length < 3) filtered = readings; // fallback if too aggressive
-
-            // Calcular promedio ponderado por inverso de accuracy
-            // (lecturas más precisas pesan más)
-            let totalWeight = 0;
-            let wLat = 0, wLng = 0, wAlt = 0;
-            let bestAcc = Infinity;
-
-            for (const r of filtered) {
-              // Guard: accuracy must be positive to avoid Infinity weight
-              const acc = Math.max(r.accuracy, 0.1);
-              const weight = 1 / (acc * acc); // peso cuadrático inverso
-              totalWeight += weight;
-              wLat += r.lat * weight;
-              wLng += r.lng * weight;
-              if (r.altitude !== null) wAlt += r.altitude * weight;
-              if (r.accuracy < bestAcc) bestAcc = r.accuracy;
-            }
-
-            // Guard: if totalWeight is zero/NaN, fall back to simple average
-            const avgLat = totalWeight > 0 ? wLat / totalWeight : filtered.reduce((s, r) => s + r.lat, 0) / filtered.length;
-            const avgLng = totalWeight > 0 ? wLng / totalWeight : filtered.reduce((s, r) => s + r.lng, 0) / filtered.length;
-            const avgAlt = totalWeight > 0 ? wAlt / totalWeight : 0;
-
-            // Calcular dispersión real de las lecturas filtradas (desvío estándar en metros)
-            let sumSqDist = 0;
-            for (const r of filtered) {
-              const d = this.distanceTo(avgLat, avgLng, r.lat, r.lng);
-              sumSqDist += d * d;
-            }
-            const stdDev = Math.sqrt(sumSqDist / filtered.length);
-
-            // Precisión estimada: la PEOR entre el desvío y la mejor accuracy reportada.
-            // El desvío solo mide repetibilidad: varias lecturas quietas pueden coincidir
-            // en 0,3 m y estar todas corridas 5 m. Con Math.min se informaba esa cifra.
-            const estimatedAccuracy = Math.max(stdDev, bestAcc);
-            const avgReportedAcc = filtered.reduce((s, r) => s + r.accuracy, 0) / filtered.length;
-
-            resolve({
-              lat: avgLat,
-              lng: avgLng,
-              altitude: avgAlt,
-              accuracy: Math.round(estimatedAccuracy * 100) / 100,
-              avgReportedAccuracy: Math.round(avgReportedAcc * 100) / 100,
-              bestAccuracy: Math.round(bestAcc * 100) / 100,
-              stdDevMeters: Math.round(stdDev * 100) / 100,
-              samples: readings.length,
-              samplesUsed: filtered.length,
-              outliersRejected: readings.length - filtered.length,
-              durationMs: readings[readings.length - 1].timestamp - readings[0].timestamp
-            });
-          }
-        },
-        (err) => {
-          if (watchId) navigator.geolocation.clearWatch(watchId);
-          clearTimeout(timeoutId);
-          // Si tenemos al menos 3 lecturas, usamos lo que hay
-          if (readings.length >= 3) {
-            let totalWeight = 0, wLat = 0, wLng = 0;
-            for (const r of readings) {
-              const w = 1 / (r.accuracy * r.accuracy);
-              totalWeight += w; wLat += r.lat * w; wLng += r.lng * w;
-            }
-            resolve({
-              lat: wLat / totalWeight,
-              lng: wLng / totalWeight,
-              accuracy: readings.reduce((s, r) => s + r.accuracy, 0) / readings.length,
-              samples: readings.length,
-              partial: true
-            });
-          } else {
-            reject(new Error('GPS: no se pudieron obtener suficientes lecturas'));
-          }
-        },
-        {
-          enableHighAccuracy: true,
-          maximumAge: 0,       // FRESH readings only for averaging
-          timeout: 15000       // More time for precise fix
-        }
-      );
-
-      // Timeout global
-      timeoutId = setTimeout(() => {
-        navigator.geolocation.clearWatch(watchId);
-        if (readings.length >= 3) {
-          let totalWeight = 0, wLat = 0, wLng = 0;
-          for (const r of readings) {
-            const w = 1 / (r.accuracy * r.accuracy);
-            totalWeight += w; wLat += r.lat * w; wLng += r.lng * w;
-          }
-          resolve({
-            lat: wLat / totalWeight,
-            lng: wLng / totalWeight,
-            accuracy: readings.reduce((s, r) => s + r.accuracy, 0) / readings.length,
-            samples: readings.length,
-            partial: true
-          });
-        } else {
-          reject(new Error('GPS timeout: precisión insuficiente'));
-        }
-      }, maxWait);
+      const cap = new PixPrecision.Captura({ muestras: samples, objetivo: opts.targetAccuracy || 5 });
+      const tope = opts.maxAcceptableAccuracy || GPSNavigator.MAX_ACCEPTABLE_ACCURACY_M;
+      let fuente = null, reloj = null;
+      const fin = () => {
+        clearTimeout(reloj); this._oyentes.delete(oir);
+        const r = cap.l.length >= 3 ? cap.resultado() : null;
+        if (r) resolve({ ...r, source: fuente, external: fuente === 'externo' });
+        else reject(new Error(cap.reinicios ? 'Quédate quieto sobre el punto mientras se mide.' : 'GPS: precisión insuficiente'));
+      };
+      const oir = (pos, f) => {
+        const c = pos.coords;
+        if (c.accuracy > tope) return;
+        if (fuente && f !== fuente) cap._reiniciar();                 // no mezclar receptores
+        fuente = f;
+        const e = cap.agregar({ lat: c.latitude, lng: c.longitude, accuracy: c.accuracy, altitude: c.altitude, speed: c.speed, t: pos.timestamp });
+        if (onProgress) onProgress(cap.l.length, samples, c.accuracy, e);
+        if (e === 'listo') fin();
+      };
+      this._oyentes.add(oir);
+      reloj = setTimeout(fin, opts.maxWaitMs || GPSNavigator.AVG_MAX_WAIT_MS);
     });
   }
 
@@ -509,82 +356,6 @@ class GPSNavigator {
   // Speed in km/h
   getSpeedKmh() {
     return Math.round(this.speed * 3.6 * 10) / 10;
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  // KALMAN FILTER - Suavizado de posición en tiempo real
-  // ═══════════════════════════════════════════════════════════
-
-  /**
-   * Aplica un filtro Kalman simplificado a una lectura GPS.
-   * ADAPTIVE: responds fast to movement, smooths when still.
-   */
-  _kalmanUpdate(measurement, accuracy, timestamp) {
-    // Guard: reject NaN/undefined measurements (would poison filter permanently)
-    if (!isFinite(measurement.lat) || !isFinite(measurement.lng) || !isFinite(accuracy) || accuracy <= 0) {
-      // Return last known good position or raw measurement
-      if (this.kalman.initialized) {
-        return { lat: this.kalman.lat, lng: this.kalman.lng, accuracy: Math.sqrt(this.kalman.variance) };
-      }
-      return { lat: measurement.lat || 0, lng: measurement.lng || 0, accuracy: accuracy || 999 };
-    }
-
-    if (!this.kalman.initialized) {
-      this.kalman.lat = measurement.lat;
-      this.kalman.lng = measurement.lng;
-      this.kalman.variance = accuracy * accuracy;
-      this.kalman.initialized = true;
-      this.kalman.lastTimestamp = timestamp;
-      return { lat: measurement.lat, lng: measurement.lng, accuracy: accuracy };
-    }
-
-    // Predict step: variance increases with process noise
-    this.kalman.variance += this.kalman.processNoise;
-
-    // Update step: compute Kalman gain
-    const measurementVariance = accuracy * accuracy;
-    // Guard: if both variance and measurement variance are zero, return measurement directly (avoids 0/0 NaN)
-    if (this.kalman.variance === 0 && measurementVariance === 0) return { lat: measurement.lat, lng: measurement.lng, accuracy: accuracy };
-    const kalmanGain = this.kalman.variance / (this.kalman.variance + measurementVariance);
-
-    // Clamp gain: ADAPTIVE based on movement state
-    // Moving: balanced (0.4) → follows direction but smooths jumps
-    // Still: heavy smoothing (0.08) → marker barely moves (eliminates jitter)
-    const gainFloor = this.isMoving ? 0.4 : 0.08;
-    const clampedGain = Math.max(gainFloor, Math.min(0.95, kalmanGain));
-
-    // Update estimate
-    this.kalman.lat += clampedGain * (measurement.lat - this.kalman.lat);
-    this.kalman.lng += clampedGain * (measurement.lng - this.kalman.lng);
-    this.kalman.variance *= (1 - clampedGain);
-
-    // Prevent variance from collapsing to near-zero (would freeze the filter)
-    this.kalman.variance = Math.max(this.kalman.variance, 0.0000001);
-
-    // Safety: if NaN leaked through despite guards, reset filter
-    if (!isFinite(this.kalman.lat) || !isFinite(this.kalman.lng)) {
-      console.warn('[GPS] Kalman NaN detected — resetting filter');
-      this.resetKalman();
-      return { lat: measurement.lat, lng: measurement.lng, accuracy: accuracy };
-    }
-
-    return {
-      lat: this.kalman.lat,
-      lng: this.kalman.lng,
-      accuracy: Math.sqrt(this.kalman.variance)
-    };
-  }
-
-  // Reset Kalman filter (useful when GPS jumps or re-entering field)
-  resetKalman() {
-    this.kalman.initialized = false;
-    this.kalman.lat = null;
-    this.kalman.lng = null;
-    this.kalman.variance = 1;
-    this._lastPos = null;
-    this._lastTime = 0;
-    this.speed = 0;
-    this.isMoving = false;
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -854,6 +625,6 @@ class GPSNavigator {
 // Umbrales compartidos entre averagePosition() y el guardado de muestra en
 // app.js (fallback a lectura simple). Un solo lugar para cambiarlos.
 GPSNavigator.MAX_ACCEPTABLE_ACCURACY_M = 20; // m
-GPSNavigator.AVG_MAX_WAIT_MS = 20000;        // presupuesto total del promedio
+GPSNavigator.AVG_MAX_WAIT_MS = 45000;        // presupuesto total de la medición
 
 const gpsNav = new GPSNavigator();

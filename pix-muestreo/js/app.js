@@ -849,6 +849,7 @@ class PixApp {
   // ===== GPS SETTINGS =====
   async saveGPSSetting(key, value) {
     await pixDB.setSetting('gps_' + key, value);
+    await this.loadGPSSettings();          // antes el cambio recién valía al reiniciar la app
     this.toast(`GPS: ${key} = ${value}`, 'info');
   }
 
@@ -864,11 +865,12 @@ class PixApp {
 
     // Store settings for quick access — optimized defaults for precision agriculture
     this._gpsSettings = {
-      minAccuracy: parseFloat(minAcc) || 3,       // 3m required (was 5m)
-      avgSamples: parseInt(avgSamples) || 15,      // 15 samples for averaging (was 10)
-      kalmanEnabled: kalman !== '0',
-      detectionRadius: parseFloat(detRadius) || 8  // 8m auto-detect radius (was 15m)
+      minAccuracy: parseFloat(minAcc) || 5,
+      avgSamples: Math.max(10, parseInt(avgSamples) || 15),
+      kalmanEnabled: kalman !== '0' && kalman !== 'false',      // cada pantalla de Ajustes guarda uno distinto
+      detectionRadius: parseFloat(detRadius) || 8
     };
+    gpsNav.filtroActivo = this._gpsSettings.kalmanEnabled;
   }
 
   // ===== OFFLINE TILE DOWNLOAD =====
@@ -1197,7 +1199,21 @@ class PixApp {
     // Umbral único de precisión, compartido con gpsNav.averagePosition().
     const maxAcceptableAccuracy = (typeof GPSNavigator !== 'undefined' && GPSNavigator.MAX_ACCEPTABLE_ACCURACY_M) || 20;
     const avgMaxWaitMs = (typeof GPSNavigator !== 'undefined' && GPSNavigator.AVG_MAX_WAIT_MS) || 20000;
-    const hasFix = !!(gpsNav.currentPosition && isFinite(gpsNav.currentPosition.lat) && isFinite(gpsNav.currentPosition.lng));
+    const hasFix = !!gpsNav.posicionFresca();
+    const objetivo = this._gpsSettings?.minAccuracy || 5;
+    let gpsDetail = null;
+
+    // Lejos del punto planificado: puede ser otro punto. Se avisa, sin impedir guardar.
+    if (hasFix) {
+      const p0 = gpsNav.currentPosition;
+      const lejos = gpsNav.distanceTo(p0.lat, p0.lng, this.currentPoint.lat, this.currentPoint.lng);
+      if (lejos > 15 + p0.accuracy) {
+        const sigue = await pixModal.confirm('Estás lejos del punto',
+          `Estás a ${Math.round(lejos)} m de ${this.currentPoint.name}. ¿Guardar la muestra aquí?`,
+          { confirmText: 'Guardar aquí', confirmColor: 'var(--warning, #f59e0b)', cancelText: 'Volver' });
+        if (!sigue) { if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Guardar Muestra'; } return; }
+      }
+    }
 
     // Sin fix GPS: NO guardar silenciosamente la coordenada PLANIFICADA como si
     // fuera la colectada (antes: `currentPosition?.lat || currentPoint.lat`).
@@ -1229,27 +1245,34 @@ class PixApp {
 
       if (typeof gpsNav.averagePosition === 'function') {
         try {
-          const avgSamples = parseInt(await pixDB.getSetting('gps_avgSamples') || '10');
-          this.toast(`Promediando ${avgSamples} lecturas GPS...`, 'info');
+          const avgSamples = this._gpsSettings?.avgSamples || 15;
+          this.toast('Midiendo el punto. Quédate quieto con el teléfono a la altura del pecho.', 'info');
 
           // Un solo presupuesto de tiempo (default 20 s) que el promedio respeta
           // internamente — antes había un race externo de 15 s contra un timeout
           // interno de samples*1500+15000, dejando el watchPosition huérfano.
-          const avg = await gpsNav.averagePosition(avgSamples, 1500, (taken, total, acc) => {
+          const avg = await gpsNav.averagePosition(avgSamples, 1500, (taken, total, acc, estado) => {
+            const txt = estado === 'moviendo' ? 'Quédate quieto…' : `Midiendo ${Math.min(taken, total)}/${total} · ±${acc.toFixed(1)} m`;
             const el = document.getElementById('collectCoords');
-            if (el) el.textContent = `GPS: ${taken}/${total} lecturas (+-${acc.toFixed(1)}m)`;
-          }, { maxWaitMs: avgMaxWaitMs, maxAcceptableAccuracy });
+            if (el) el.textContent = txt;
+            if (saveBtn) saveBtn.textContent = txt;
+          }, { maxWaitMs: avgMaxWaitMs, maxAcceptableAccuracy, targetAccuracy: objetivo });
           gpsLat = avg.lat;
           gpsLng = avg.lng;
           gpsAcc = avg.accuracy;
-          gpsMethod = `averaged_${avg.samples || avg.samplesUsed || '?'}pts`;
+          gpsMethod = `averaged_${avg.samples}pts`;
+          gpsDetail = { source: avg.source, external: avg.external, reported: avg.reported, spread: avg.spread,
+            used: avg.samplesUsed, seconds: Math.round(avg.durationMs / 1000) };
         } catch (e) {
           console.warn('GPS averaging failed, using single reading:', e.message);
           // Fallback a lectura simple: refrescar con la última posición conocida
-          const p = gpsNav.currentPosition;
-          if (p && isFinite(p.lat) && isFinite(p.lng)) {
-            gpsLat = p.lat; gpsLng = p.lng; gpsAcc = p.accuracy || null;
+          const p = gpsNav.posicionFresca();
+          if (!p || p.speed > 0.7) {
+            this.toast(p ? e.message : 'Se perdió la señal GPS. Espera unos segundos e intenta de nuevo.', 'warning');
+            if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Guardar Muestra'; }
+            return;
           }
+          gpsLat = p.lat; gpsLng = p.lng; gpsAcc = p.accuracy || null;
           gpsMethod = 'single_fallback';
           this.toast('GPS: usando lectura simple', 'warning');
         }
@@ -1257,11 +1280,11 @@ class PixApp {
 
       // El fallback simple aplica el MISMO umbral que el promedio: si la
       // precisión lo supera, confirmación explícita mostrando los metros.
-      if (gpsAcc == null || gpsAcc > maxAcceptableAccuracy) {
-        const accTxt = gpsAcc == null ? 'desconocida' : `±${Math.round(gpsAcc)} m`;
+      if (gpsAcc == null || gpsAcc > objetivo) {
+        const accTxt = gpsAcc == null ? 'desconocida' : `±${gpsAcc.toFixed(1)} m`;
         const goOn = await pixModal.confirm(
           'Precisión GPS baja',
-          `Precisión actual: ${accTxt} (umbral ${maxAcceptableAccuracy} m). ¿Guardar la muestra con esta precisión?`,
+          `Precisión actual: ${accTxt} (pedida: ${objetivo} m). ¿Guardar la muestra con esta precisión?`,
           { confirmText: 'Guardar igual', confirmColor: 'var(--warning, #f59e0b)', cancelText: 'Esperar GPS' }
         );
         if (!goOn) {
@@ -1305,6 +1328,10 @@ class PixApp {
       lng: gpsLng,
       accuracy: gpsAcc,
       gpsMethod: gpsMethod,
+      gpsDetail: gpsDetail,
+      plannedLat: this.currentPoint.lat,
+      plannedLng: this.currentPoint.lng,
+      distToPlanned: gpsFix ? Math.round(gpsNav.distanceTo(gpsLat, gpsLng, this.currentPoint.lat, this.currentPoint.lng) * 10) / 10 : null,
       positionSource: positionSource, // 'gps' | 'planned' (sin fix → coordenada planificada)
       gpsFix: gpsFix,                 // false = la coordenada NO proviene del receptor
       gnss: gnssMetadata,
@@ -2504,7 +2531,7 @@ class PixApp {
           const s = fieldSamples.find(s => s.pointId === p.id);
           const isPrin = this._detectPointType(p) === 'principal';
           const hora = s?.collectedAt ? new Date(s.collectedAt).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : '—';
-          const acc = s?.accuracy ? s.accuracy.toFixed(1) + 'm' : '—';
+          const acc = PixPrecision.texto(s);
           const lat = s?.lat || p.lat;
           const lng = s?.lng || p.lng;
 
@@ -2629,7 +2656,7 @@ class PixApp {
 ${detailHTML}
 
 <div class="footer">
-  Generado por PIX Muestreo v3.18.2 — Pixadvisor Agricultura de Precision — pixadvisor.network — ${new Date().toLocaleString('es')}
+  Generado por PIX Muestreo v3.20.0 — Pixadvisor Agricultura de Precision — pixadvisor.network — ${new Date().toLocaleString('es')}
 </div>
 
 </body></html>`;
@@ -2963,7 +2990,7 @@ ${detailHTML}
           const s = fieldSamples.find(s => s.pointId === p.id);
           const isPrin = this._detectPointType(p) === 'principal';
           const hora = s?.collectedAt ? new Date(s.collectedAt).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : '—';
-          const acc = s?.accuracy ? s.accuracy.toFixed(1) + 'm' : '—';
+          const acc = PixPrecision.texto(s);
           const lat = s?.lat || p.lat;
           const lng = s?.lng || p.lng;
 
@@ -3088,7 +3115,7 @@ ${detailHTML}
 ${detailHTML}
 
 <div class="footer">
-  Generado por PIX Muestreo v3.18.2 — Pixadvisor Agricultura de Precision — pixadvisor.network — ${new Date().toLocaleString('es')}
+  Generado por PIX Muestreo v3.20.0 — Pixadvisor Agricultura de Precision — pixadvisor.network — ${new Date().toLocaleString('es')}
 </div>
 
 </body></html>`;
@@ -3364,7 +3391,7 @@ ${detailHTML}
         projects: projects.map(p => ({ id: p.id, name: p.name, client: p.client })),
         samples: samples.map(s => ({
           id: s.id, pointName: s.pointName, fieldId: s.fieldId, zona: s.zona,
-          lat: s.lat, lng: s.lng, accuracy: s.accuracy, depth: s.depth,
+          lat: s.lat, lng: s.lng, accuracy: s.accuracy, gpsMethod: s.gpsMethod, gpsDetail: s.gpsDetail || null, depth: s.depth,
           sampleType: s.sampleType, barcode: s.barcode, collector: s.collector,
           collectedAt: s.collectedAt
         }))

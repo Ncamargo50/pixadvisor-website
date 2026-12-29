@@ -41,7 +41,8 @@
 //       upsert (prevents fresh-install / DB hiccup from wiping cloud data).
 // v71 — precisión GPS informada sin subestimar (max entre desvío y accuracy),
 //       textos en español neutro, descarga directa del APK v3.19.0.
-const CACHE_NAME = 'pix-muestreo-v71';
+// v72 — v3.20.0: medición del punto rehecha (js/precision.js).
+const CACHE_NAME = 'pix-muestreo-v72';
 const TILE_CACHE = 'pix-tiles-v1';
 // LRU cap: ~4096 tiles ≈ 250-400 MB depending on zoom mix. Trim runs on
 // every cache write — drops to TRIM_TARGET so we don't churn on each write.
@@ -72,7 +73,8 @@ const STATIC_ASSETS = [
   BASE + 'js/app.js',
   BASE + 'js/db.js',
   BASE + 'js/map.js',
-  BASE + 'js/gps.js',
+  BASE + 'js/precision.js',
+ 'js/gps.js',
   BASE + 'js/scanner.js',
   BASE + 'js/drive.js',
   BASE + 'js/auth.js',

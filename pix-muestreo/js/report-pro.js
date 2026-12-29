@@ -244,7 +244,7 @@ const pixReport = (() => {
             <div style="font-weight:700;font-size:12px">${_esc(s.pointName || 'Punto')} — Zona ${s.zona || 1}</div>
             <div style="color:#666;margin-top:2px">
               ${s.lat ? s.lat.toFixed(6) : '—'}, ${s.lng ? s.lng.toFixed(6) : '—'}
-              ${s.accuracy ? ' | Prec: ' + s.accuracy.toFixed(1) + 'm' : ''}
+              ${PixPrecision.confiable(s) ? ' | Prec: ' + PixPrecision.texto(s) : ''}
               ${time ? ' | ' + time : ''}
             </div>
           </div>
@@ -321,7 +321,7 @@ const pixReport = (() => {
             <td style="font-weight:600">${_esc(s.pointName || '—')}</td>
             <td style="font-family:monospace;text-align:right">${s.lat ? s.lat.toFixed(6) : '—'}</td>
             <td style="font-family:monospace;text-align:right">${s.lng ? s.lng.toFixed(6) : '—'}</td>
-            <td style="text-align:center">${s.accuracy ? s.accuracy.toFixed(1) + 'm' : '—'}</td>
+            <td style="text-align:center">${PixPrecision.texto(s)}</td>
             <td style="text-align:center">${s.depth || '0-20'}</td>
             <td style="text-align:center;font-size:10px">${hora}</td>
             <td style="text-align:center">${s.photo ? '<span style="color:#4CAF50">Si</span>' : '—'}</td>
@@ -528,7 +528,7 @@ const pixReport = (() => {
   </div>
 
   <div style="margin-top:12px;padding:10px;background:#E3F2FD;border:1px solid #90CAF9;border-radius:6px;font-size:10px;color:#555">
-    <b>Nota tecnica:</b> Coordenadas en WGS84 (EPSG:4326). Precision GPS medida por HDOP del receptor.
+    <b>Nota tecnica:</b> Coordenadas en WGS84 (EPSG:4326). Precision GPS: radio estimado por el receptor (68 % de confianza); s/d = sin dato confiable.
     Cada muestra compuesta es la mezcla del punto principal + submuestras de la misma zona de manejo.
     Profundidad en centimetros desde la superficie.
   </div>
@@ -539,7 +539,7 @@ ${buildPhotoGallery(photoSamples)}
 
 <!-- ═══════════ FOOTER ═══════════ -->
 <div class="footer">
-  PIX Muestreo v3.18.2 — Pixadvisor Agricultura de Precision — pixadvisor.network — ${new Date().toLocaleString('es')}<br>
+  PIX Muestreo v3.20.0 — Pixadvisor Agricultura de Precision — pixadvisor.network — ${new Date().toLocaleString('es')}<br>
   Reporte generado automaticamente. Datos respaldados en Cloud + Google Drive.
 </div>
 

@@ -3305,7 +3305,7 @@ function genGeoJSON(field) {
           barcode: s.barcode || '',
           collector: s.collector || '',
           collectedAt: s.collectedAt || '',
-          accuracy: s.accuracy || null,
+          accuracy: PixPrecision.confiable(s),
           sampleType: s.sampleType || ''
         }
       });
@@ -3337,7 +3337,7 @@ function genSummary(field) {
       <td>${s.zona || '?'}</td>
       <td>${s.lat ? s.lat.toFixed(6) : '—'}</td>
       <td>${s.lng ? s.lng.toFixed(6) : '—'}</td>
-      <td>${s.accuracy ? s.accuracy.toFixed(1) + 'm' : '—'}</td>
+      <td>${s.accuracy ? s.accuracy.toFixed(1) + 'm' : 's/d'}</td>
       <td>${s.depth || '0-20'}</td>
       <td>${esc(s.barcode || '')}</td>
       <td>${s.collectedAt ? new Date(s.collectedAt).toLocaleString('es') : '—'}</td>

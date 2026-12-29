@@ -378,8 +378,8 @@ class PixAdmin {
   async renderSystem(container) {
     const collectorName = await pixDB.getSetting('collectorName') || '';
     const driveClientId = await pixDB.getSetting('driveClientId') || '';
-    const gpsMinAcc = await pixDB.getSetting('gps_minAccuracy') || '10';
-    const gpsAvgSamples = await pixDB.getSetting('gps_avgSamples') || '10';
+    const gpsMinAcc = await pixDB.getSetting('gps_minAccuracy') || '5';
+    const gpsAvgSamples = await pixDB.getSetting('gps_avgSamples') || '15';
     const gpsKalman = await pixDB.getSetting('gps_kalmanEnabled') || 'true';
     const detRadius = await pixDB.getSetting('gps_detectionRadius') || '15';
 
@@ -415,8 +415,8 @@ class PixAdmin {
         <div class="setting-item" style="flex-direction:column;align-items:stretch">
           <label class="form-label">Lecturas promedio</label>
           <select id="gpsAvgSamples" class="form-input" onchange="app.saveGPSSetting('avgSamples',this.value)">
-            <option value="5" ${gpsAvgSamples === '5' ? 'selected' : ''}>5 lecturas</option>
             <option value="10" ${gpsAvgSamples === '10' ? 'selected' : ''}>10 lecturas</option>
+            <option value="15" ${gpsAvgSamples === '15' ? 'selected' : ''}>15 lecturas</option>
             <option value="20" ${gpsAvgSamples === '20' ? 'selected' : ''}>20 lecturas</option>
             <option value="30" ${gpsAvgSamples === '30' ? 'selected' : ''}>30 lecturas</option>
           </select>
@@ -424,8 +424,8 @@ class PixAdmin {
         <div class="setting-item" style="flex-direction:column;align-items:stretch">
           <label class="form-label">Filtro Kalman</label>
           <select id="gpsKalmanEnabled" class="form-input" onchange="app.saveGPSSetting('kalmanEnabled',this.value)">
-            <option value="true" ${gpsKalman === 'true' ? 'selected' : ''}>Habilitado</option>
-            <option value="false" ${gpsKalman !== 'true' ? 'selected' : ''}>Deshabilitado</option>
+            <option value="true" ${gpsKalman !== 'false' && gpsKalman !== '0' ? 'selected' : ''}>Habilitado</option>
+            <option value="false" ${gpsKalman === 'false' || gpsKalman === '0' ? 'selected' : ''}>Deshabilitado</option>
           </select>
         </div>
       </div>
@@ -470,7 +470,7 @@ class PixAdmin {
 
       <div style="text-align:center;padding:24px 0;color:var(--text-muted);font-size:12px">
         <img src="icons/icon-192.png" alt="PIX" style="width:40px;height:40px;border-radius:12px;margin-bottom:8px;display:block;margin:0 auto 8px">
-        PIX Muestreo v3.18.2<br>
+        PIX Muestreo v3.20.0<br>
         Pixadvisor — Agricultura de Precision
       </div>`;
 

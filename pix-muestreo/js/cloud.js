@@ -4,7 +4,7 @@
 
 // App version constant — used by registerDevice() for fleet tracking
 // IMPORTANT: Keep APP_VERSION in sync with CACHE_NAME in sw.js
-const APP_VERSION = 'pix-muestreo-v71';
+const APP_VERSION = 'pix-muestreo-v72';
 
 // Bound the number of retry attempts per field across app sessions. Without
 // this, a field with a permanent failure (corrupt schema, oversize payload,
@@ -245,6 +245,11 @@ class PixCloud {
         lng: s.lng,
         accuracy: s.accuracy,
         gpsMethod: s.gpsMethod || 'single',
+        gpsDetail: s.gpsDetail || null,
+        positionSource: s.positionSource || null,
+        plannedLat: s.plannedLat ?? null,
+        plannedLng: s.plannedLng ?? null,
+        distToPlanned: s.distToPlanned ?? null,
         gnss: s.gnss || null,
         depth: s.depth,
         sampleType: s.sampleType,

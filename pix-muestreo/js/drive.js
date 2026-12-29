@@ -700,6 +700,8 @@ class DriveSync {
           lng: s.lng,
           accuracy: s.accuracy,
           gpsMethod: s.gpsMethod,
+          gpsDetail: s.gpsDetail || null,
+          distToPlanned: s.distToPlanned ?? null,
           depth: s.depth,
           barcode: s.barcode,
           ibraSampleId: s.ibraSampleId,
@@ -794,7 +796,7 @@ class DriveSync {
     for (const s of data.samples) {
       const isPrin = s.pointType === 'principal';
       const hora = s.collectedAt ? new Date(s.collectedAt).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : '—';
-      const acc = s.accuracy ? s.accuracy.toFixed(1) + 'm' : '—';
+      const acc = PixPrecision.texto(s);
       pointsHTML += `<tr style="${isPrin ? 'background:#fff3e0;font-weight:600' : ''}">
         <td>${s.pointName || '—'}</td>
         <td>${s.zona || '—'}</td>
