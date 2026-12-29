@@ -3,32 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Zonificación inteligente de suelos con análisis de variabilidad espacial y mapas de fertilidad">
-  <title>SmartSoil Advisor — Pixadvisor</title>
+  <meta name="description" content="Zonas de manejo y ambientes productivos con mapas de fertilidad y análisis de variabilidad espacial para un manejo sitio-específico.">
+  <title>Zonas de manejo y mapas de fertilidad | SmartSoil Advisor — Pixadvisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Public+Sans:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Public+Sans:wght@400;500;700&display=swap"></noscript>
   <link rel="canonical" href="https://pixadvisor.network/servicios/smartsoil-advisor.html">
-  <meta property="og:title" content="SmartSoil Advisor — Pixadvisor Agricultura de Precisión">
-  <meta property="og:description" content="Zonificación inteligente de suelos con análisis de variabilidad espacial y mapas de fertilidad">
+  <link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/smartsoil-advisor.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/smartsoil-advisor.html">
+  <link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/smartsoil-advisor.html">
+  <meta name="twitter:image" content="https://pixadvisor.network/img/og-cover.jpg">
+  <meta property="og:title" content="Zonas de manejo y mapas de fertilidad | SmartSoil Advisor">
+  <meta property="og:description" content="Zonas de manejo y ambientes productivos con mapas de fertilidad y análisis de variabilidad espacial para un manejo sitio-específico.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://pixadvisor.network/img/logo.png">
+  <meta property="og:image" content="https://pixadvisor.network/img/og-cover.jpg">
   <meta property="og:url" content="https://pixadvisor.network/servicios/smartsoil-advisor.html">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SmartSoil Advisor — Pixadvisor">
-  <meta name="twitter:description" content="Zonificación inteligente de suelos con análisis de variabilidad espacial y mapas de fertilidad">
+  <meta name="twitter:title" content="Zonas de manejo y mapas de fertilidad | SmartSoil Advisor">
+  <meta name="twitter:description" content="Zonas de manejo y ambientes productivos con mapas de fertilidad y análisis de variabilidad espacial para un manejo sitio-específico.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "SmartSoil Advisor",
     "provider": { "@type": "Organization", "name": "Pixadvisor", "url": "https://pixadvisor.network" },
-    "description": "Zonificación inteligente de suelos con análisis de variabilidad espacial y mapas de fertilidad",
+    "description": "Zonas de manejo y ambientes productivos con mapas de fertilidad y análisis de variabilidad espacial para un manejo sitio-específico.",
     "url": "https://pixadvisor.network/servicios/smartsoil-advisor.html"
   }
   </script>
-  <link rel="icon" type="image/png" href="../img/logo.png">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
   <meta property="og:site_name" content="Pixadvisor">
   <meta property="og:locale" content="es_BO">
   <meta property="og:locale:alternate" content="pt_BR">
@@ -46,10 +50,10 @@
       <a href="/" data-lang-es>Inicio</a><a href="/" data-lang-pt>Início</a>
       <a href="/#services" data-lang-es>Servicios</a><a href="/#services" data-lang-pt>Serviços</a>
       <a href="/#technology" data-lang-es>Tecnología</a><a href="/#technology" data-lang-pt>Tecnologia</a>
-      <a href="/#apps"><span data-lang-es>OnFarm</span><span data-lang-pt>OnFarm</span></a>
+      <a href="/servicios/onfarm-biofabricas.html"><span data-lang-es>OnFarm</span><span data-lang-pt>OnFarm</span></a>
       <a href="https://wa.me/59172149171?text=Hola%2C%20quiero%20información%20sobre%20SmartSoil%20Advisor" target="_blank" rel="noopener" class="nav-cta" data-lang-es>Contacto</a>
       <a href="https://wa.me/59172149171?text=Olá%2C%20quero%20informações%20sobre%20SmartSoil%20Advisor" target="_blank" rel="noopener" class="nav-cta" data-lang-pt>Contato</a>
-      <div class="lang-switcher"><button onclick="setLanguage('es')" class="active" id="btn-es">ES</button><button onclick="setLanguage('pt')" id="btn-pt">PT</button></div>
+      <div class="lang-switcher"><button onclick="goLanguage('es')" class="active" id="btn-es">ES</button><button onclick="goLanguage('pt')" id="btn-pt">PT</button></div>
     </div>
   </div>
 </nav>
@@ -148,6 +152,10 @@
 <a href="https://wa.me/59172149171?text=Hola%2C%20quiero%20información%20sobre%20SmartSoil%20Advisor" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
 
 <script>
+function goLanguage(lang) {
+  try { localStorage.setItem('pixadvisor-lang', lang); } catch (e) {}
+  location.href = (lang === 'pt' ? '/pt' : '') + '/servicios/smartsoil-advisor.html';
+}
 function setLanguage(lang){document.documentElement.lang=lang;document.getElementById('btn-es').classList.toggle('active',lang==='es');document.getElementById('btn-pt').classList.toggle('active',lang==='pt');localStorage.setItem('pixadvisor-lang',lang)}
 (function(){var s=localStorage.getItem('pixadvisor-lang');if(s)setLanguage(s);var h=document.querySelector('.hamburger'),l=document.querySelector('.nav-links');if(h&&l){h.addEventListener('click',function(){h.classList.toggle('active');l.classList.toggle('open');h.setAttribute('aria-expanded',l.classList.contains('open'))});l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('active');l.classList.remove('open');h.setAttribute('aria-expanded','false')})})}})();
 </script>

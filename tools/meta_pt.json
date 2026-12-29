@@ -1,0 +1,50 @@
+{
+ "index.html": {
+  "title": "Pixadvisor — Agricultura de Precisão com IA própria | Brasil e Bolívia",
+  "description": "Agricultura de Precisão com IA própria: mapeamento por satélite, amostragem de solo, drones e prescrição em taxa variável. Brasil e Bolívia."
+ },
+ "servicios/bioindex-advisor.html": {
+  "title": "Monitoramento por satélite de lavouras NDVI e NDRE | BioIndex Advisor — Pixadvisor",
+  "description": "Monitoramento por satélite com NDVI, NDRE e SAVI: séries por talhão, zonas com anomalias e pontos de inspeção em campo. Bolívia e Brasil."
+ },
+ "servicios/checkleaf-advisor.html": {
+  "title": "Análise foliar e diagnóstico nutricional | CheckLeaf Advisor — Pixadvisor",
+  "description": "Análise foliar georreferenciada com diagnóstico DRIS/IBN e equilíbrio entre nutrientes para corrigir a nutrição da lavoura a tempo."
+ },
+ "servicios/checksoil-advisor.html": {
+  "title": "Análise de solo e amostragem georreferenciada | CheckSoil Advisor — Pixadvisor",
+  "description": "Amostragem de solo dirigida por ambientes, análise de laboratório e interpretação por cultura com recomendação de corretivos e adubação."
+ },
+ "servicios/field-control.html": {
+  "title": "Falhas de plantio e restituição de linhas com drone | FieldControl — Pixadvisor",
+  "description": "Restituição de linhas, detecção de falhas de plantio, análise de paralelismo e contagem de plantas com IA a partir de imagens de drone."
+ },
+ "servicios/field-metrics.html": {
+  "title": "Detecção de plantas daninhas com drone e IA | FieldMetrics — Pixadvisor",
+  "description": "Detecção de plantas daninhas com IA e mapas de taxa variável para herbicidas, regulador, desfolhante e ureia, prontos para o seu monitor."
+ },
+ "servicios/field-planning.html": {
+  "title": "Sistematização e linhas de plantio | FieldPlanning — Pixadvisor",
+  "description": "Projetos de linhas de plantio, terraço e pulverização conforme altimetria, declividade e maquinário, com comparação de cenários."
+ },
+ "servicios/geoland-advisor.html": {
+  "title": "Mapeamento e delimitação de talhões | GeoLand Advisor — Pixadvisor",
+  "description": "Georreferenciamento, delimitação e digitalização de talhões com GNSS e imagens de satélite: a base para trabalhar com dados."
+ },
+ "servicios/nutribank-advisor.html": {
+  "title": "Fertilização em taxa variável (VRT) | NutriBank Advisor — Pixadvisor",
+  "description": "Balanço de extração e mapas de prescrição em taxa variável para fertilizantes, calcário e gesso: a dose que cada zona do talhão precisa."
+ },
+ "servicios/onfarm-biofabricas.html": {
+  "title": "Biofábricas on-farm de bioinsumos | OnFarm Biofábricas — Pixadvisor",
+  "description": "Biofábricas na fazenda para multiplicar microrganismos benéficos e produzir bioinsumos, com protocolos de qualidade e acompanhamento técnico."
+ },
+ "servicios/smartsoil-advisor.html": {
+  "title": "Zonas de manejo e mapas de fertilidade | SmartSoil Advisor — Pixadvisor",
+  "description": "Zonas de manejo e ambientes produtivos com mapas de fertilidade e análise de variabilidade espacial para manejo sítio-específico."
+ },
+ "servicios/watersoil-advisor.html": {
+  "title": "Monitoramento hídrico e umidade do solo | WaterSoil Advisor — Pixadvisor",
+  "description": "Monitoramento da umidade do solo, balanço hídrico e detecção de estresse na lavoura para decidir melhor o manejo da água."
+ }
+}

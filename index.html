@@ -36,14 +36,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pixadvisor - Agricultura de Precisión">
-  <meta property="og:url" content="https://pixadvisor.network">
+  <meta property="og:url" content="https://pixadvisor.network/">
   <meta property="og:locale" content="es_BO">
   <meta property="og:locale:alternate" content="pt_BR">
-  <meta property="og:locale:alternate" content="es_AR">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@pixadvisor">
-  <meta name="twitter:creator" content="@pixadvisor">
   <meta name="twitter:title" content="Pixadvisor — Agricultura de Precisión con IA propia">
   <meta name="twitter:description" content="Mapeo satelital, IA propia, muestreo inteligente y prescripción VRT. 11 cultivos en Bolivia y Brasil.">
   <meta name="twitter:image" content="https://pixadvisor.network/img/og-cover.jpg">
@@ -56,10 +53,7 @@
 
   <link rel="canonical" href="https://pixadvisor.network/">
   <link rel="alternate" hreflang="es" href="https://pixadvisor.network/">
-  <link rel="alternate" hreflang="es-BO" href="https://pixadvisor.network/">
-  <link rel="alternate" hreflang="es-AR" href="https://pixadvisor.network/">
-  <link rel="alternate" hreflang="pt" href="https://pixadvisor.network/">
-  <link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/">
+  <link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/">
   <link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/">
 
   <title>Pixadvisor — Agricultura de Precisión con IA propia | Bolivia y Brasil</title>
@@ -116,218 +110,329 @@
   <link rel="stylesheet" href="css/main.css">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://pixadvisor.network/#organization",
-        "name": "Pixadvisor",
-        "url": "https://pixadvisor.network/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://pixadvisor.network/img/icon-512.png",
-          "width": 512,
-          "height": 512
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pixadvisor.network/#organization",
+      "name": "Pixadvisor",
+      "url": "https://pixadvisor.network/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://pixadvisor.network/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "Agricultura de Precisión con IA propia — Mapeo satelital, muestreo inteligente, prescripción variable VRT y biofábricas on-farm.",
+      "foundingDate": "2024",
+      "founder": {
+        "@type": "Person",
+        "name": "Nilton Camargo"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Bolivia"
         },
-        "description": "Agricultura de Precisión con IA propia — Mapeo satelital, muestreo inteligente, prescripción variable VRT y biofábricas on-farm.",
-        "foundingDate": "2024",
-        "founder": { "@type": "Person", "name": "Nilton Camargo" },
-        "areaServed": [
-          { "@type": "Country", "name": "Bolivia" },
-          { "@type": "Country", "name": "Brasil" },
-          { "@type": "Country", "name": "Argentina" }
-        ],
-        "knowsAbout": [
-          "Agricultura de Precisión", "NDVI", "NDRE", "Kriging", "Zonas de Manejo",
-          "Prescripción Variable VRT", "Google Earth Engine", "Sentinel-2",
-          "Biofábricas", "Trichoderma", "Bacillus", "DRIS", "Análisis Foliar"
-        ],
-        "contactPoint": [{
+        {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      ],
+      "knowsAbout": [
+        "Agricultura de Precisión",
+        "NDVI",
+        "NDRE",
+        "Kriging",
+        "Zonas de Manejo",
+        "Prescripción Variable VRT",
+        "Google Earth Engine",
+        "Sentinel-2",
+        "Biofábricas",
+        "Trichoderma",
+        "Bacillus",
+        "DRIS",
+        "Análisis Foliar"
+      ],
+      "contactPoint": [
+        {
           "@type": "ContactPoint",
           "telephone": "+591-72149171",
           "contactType": "sales",
-          "areaServed": ["BO","BR","AR"],
-          "availableLanguage": ["Spanish","Portuguese"]
-        }],
-        "sameAs": [
-          "https://www.facebook.com/pixadvisor",
-          "https://www.instagram.com/pixadvisor",
-          "https://www.linkedin.com/company/pixadvisor"
-        ]
+          "areaServed": [
+            "BO",
+            "BR"
+          ],
+          "availableLanguage": [
+            "Spanish",
+            "Portuguese"
+          ]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+55-43-99981-9554",
+          "contactType": "sales",
+          "areaServed": [
+            "BR"
+          ],
+          "availableLanguage": [
+            "Portuguese",
+            "Spanish"
+          ]
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/pixadvisor.ap",
+        "https://www.instagram.com/_pixadvisor/"
+      ]
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://pixadvisor.network/#localbusiness",
+      "name": "Pixadvisor — Agricultura de Precisión",
+      "image": "https://pixadvisor.network/img/og-cover.jpg",
+      "url": "https://pixadvisor.network/",
+      "telephone": "+591-72149171",
+      "email": "contacto@pixadvisor.network",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Santa Cruz de la Sierra",
+        "addressRegion": "Santa Cruz",
+        "addressCountry": "BO"
       },
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://pixadvisor.network/#localbusiness",
-        "name": "Pixadvisor — Agricultura de Precisión",
-        "image": "https://pixadvisor.network/img/og-cover.jpg",
-        "url": "https://pixadvisor.network/",
-        "telephone": "+591-72149171",
-        "email": "contacto@pixadvisor.network",
-        "priceRange": "$$",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Santa Cruz de la Sierra",
-          "addressRegion": "Santa Cruz",
-          "addressCountry": "BO"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -17.783327,
-          "longitude": -63.182140
-        },
-        "openingHoursSpecification": [{
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -17.783327,
+        "longitude": -63.18214
+      },
+      "openingHoursSpecification": [
+        {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
           "opens": "08:00",
           "closes": "18:00"
-        }]
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pixadvisor.network/#website",
+      "url": "https://pixadvisor.network/",
+      "name": "Pixadvisor",
+      "publisher": {
+        "@id": "https://pixadvisor.network/#organization"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://pixadvisor.network/#website",
-        "url": "https://pixadvisor.network/",
-        "name": "Pixadvisor",
-        "publisher": { "@id": "https://pixadvisor.network/#organization" },
-        "inLanguage": ["es-BO","pt-BR","es-AR"]
+      "inLanguage": [
+        "es-BO",
+        "pt-BR"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "GeoLand Advisor",
+      "provider": {
+        "@id": "https://pixadvisor.network/#organization"
       },
-      {
-        "@type": "Service",
-        "name": "GeoLand Advisor",
-        "provider": { "@id": "https://pixadvisor.network/#organization" },
-        "description": "Delimitación y mapeo de lotes agrícolas con imágenes satelitales de alta resolución y clasificación de zonas productivas.",
-        "areaServed": ["BO","BR","AR"],
-        "serviceType": "Mapeo satelital agrícola"
+      "description": "Delimitación y mapeo de lotes agrícolas con imágenes satelitales de alta resolución y clasificación de zonas productivas.",
+      "areaServed": [
+        "BO",
+        "BR"
+      ],
+      "serviceType": "Mapeo satelital agrícola"
+    },
+    {
+      "@type": "Service",
+      "name": "SmartSoil Advisor",
+      "provider": {
+        "@id": "https://pixadvisor.network/#organization"
       },
-      {
-        "@type": "Service",
-        "name": "SmartSoil Advisor",
-        "provider": { "@id": "https://pixadvisor.network/#organization" },
-        "description": "Mapeo de fertilidad del suelo con interpolación geoestadística y zonas de manejo para fertilización diferenciada.",
-        "areaServed": ["BO","BR","AR"],
-        "serviceType": "Mapeo de fertilidad de suelos"
+      "description": "Mapeo de fertilidad del suelo con interpolación geoestadística y zonas de manejo para fertilización diferenciada.",
+      "areaServed": [
+        "BO",
+        "BR"
+      ],
+      "serviceType": "Mapeo de fertilidad de suelos"
+    },
+    {
+      "@type": "Service",
+      "name": "NutriBank Advisor",
+      "provider": {
+        "@id": "https://pixadvisor.network/#organization"
       },
-      {
-        "@type": "Service",
-        "name": "NutriBank Advisor",
-        "provider": { "@id": "https://pixadvisor.network/#organization" },
-        "description": "Prescripción nutricional variable VRT para fertilización, encalado y enmiendas, optimizando costos por hectárea.",
-        "areaServed": ["BO","BR","AR"],
-        "serviceType": "Prescripción variable VRT"
+      "description": "Prescripción nutricional variable VRT para fertilización, encalado y enmiendas, optimizando costos por hectárea.",
+      "areaServed": [
+        "BO",
+        "BR"
+      ],
+      "serviceType": "Prescripción variable VRT"
+    },
+    {
+      "@type": "Service",
+      "name": "BioIndex Advisor",
+      "provider": {
+        "@id": "https://pixadvisor.network/#organization"
       },
-      {
-        "@type": "Service",
-        "name": "BioIndex Advisor",
-        "provider": { "@id": "https://pixadvisor.network/#organization" },
-        "description": "Monitoreo de salud vegetal con índices NDVI, NDRE, SAVI y series temporales para detectar estrés temprano.",
-        "areaServed": ["BO","BR","AR"],
-        "serviceType": "Monitoreo satelital"
+      "description": "Monitoreo de salud vegetal con índices NDVI, NDRE, SAVI y series temporales para detectar estrés temprano.",
+      "areaServed": [
+        "BO",
+        "BR"
+      ],
+      "serviceType": "Monitoreo satelital"
+    },
+    {
+      "@type": "Service",
+      "name": "OnFarm Biofábricas",
+      "provider": {
+        "@id": "https://pixadvisor.network/#organization"
       },
-      {
-        "@type": "Service",
-        "name": "OnFarm Biofábricas",
-        "provider": { "@id": "https://pixadvisor.network/#organization" },
-        "description": "Producción on-farm de biocontroladores y biofertilizantes con monitoreo digital y protocolos de calidad integrados.",
-        "areaServed": ["BO","BR","AR"],
-        "serviceType": "Biofábricas y bioinsumos"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://pixadvisor.network/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Qué es la agricultura de precisión?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Es un sistema de manejo agrícola que usa datos satelitales, sensores, GPS e IA para tomar decisiones sitio-específicas — aplicar el insumo correcto, en la cantidad correcta, en el lugar correcto y en el momento correcto. El resultado típico es una reducción del 20–40% en insumos y un aumento del 10–25% en productividad."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿En qué cultivos trabaja Pixadvisor?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Trabajamos en 11 cultivos: caña de azúcar, soja, maíz, sorgo, girasol, chía, tomate, pimentón, papa, maracuyá y palta — con calibraciones agronómicas específicas por cultivo y etapa fenológica."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué satélites utilizan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sentinel-2 (10m, 5 días), Landsat 8/9 (30m, 16 días) y Planet (3m, diario) según el caso de uso. Procesamos imágenes en Google Earth Engine con algoritmos propios para zonas de manejo, NDVI, NDRE, EVI, NDMI y otros 20+ índices espectrales."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cómo funciona la prescripción variable VRT?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Generamos mapas de aplicación variable en formato shapefile o ISOBUS compatible con maquinaria John Deere, Case, Massey, AGCO y Trimble. Cada zona de manejo recibe la dosis óptima de N, P, K, cal o yeso según su análisis de fertilidad."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué precisión tienen los muestreos georreferenciados?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Usamos GPS con filtro Kalman y precisión submétrica (±50 cm) en la app PIX Muestreo. Cada punto se valida contra la zona de manejo planificada antes de confirmar la colecta."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Puedo usar mi propio laboratorio?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. Trabajamos con cualquier laboratorio que entregue resultados en CSV o PDF. También integramos directamente con IBRA megalab y otros laboratorios brasileños y bolivianos."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuánto tiempo demora el primer informe?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "El diagnóstico satelital inicial está listo en 48–72h. El informe completo de fertilidad con prescripción variable demora 7–14 días dependiendo del tiempo de laboratorio."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Las biofábricas on-farm son rentables?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. Producir Trichoderma, Bacillus, Beauveria o Metarhizium en finca cuesta entre 5–10× menos que comprarlo, y con calidad equivalente bajo nuestros protocolos. El payback típico es de 1 zafra para fincas >500 ha."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Trabajan con drones?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí — para detección de malezas con IA, conteo de plantas, restitución de líneas en caña y mapeo de altimetría con ALOS/SRTM. Compatible con DJI Mavic, Phantom, Matrice y P4 Multispectral."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuál es el área mínima para contratar el servicio?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No hay mínimo técnico, pero el ROI típico se materializa a partir de 50 ha. Para áreas menores recomendamos empezar con un diagnóstico satelital sin compromiso."
-            }
+      "description": "Producción on-farm de biocontroladores y biofertilizantes con monitoreo digital y protocolos de calidad integrados.",
+      "areaServed": [
+        "BO",
+        "BR"
+      ],
+      "serviceType": "Biofábricas y bioinsumos"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://pixadvisor.network/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es la agricultura de precisión?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es un sistema de manejo agrícola que usa datos satelitales, sensores, GPS e IA para tomar decisiones sitio-específicas. El resultado típico: 20-40% menos insumos y 10-25% más productividad."
           }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://pixadvisor.network/" },
-          { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://pixadvisor.network/#services" },
-          { "@type": "ListItem", "position": 3, "name": "Tecnología", "item": "https://pixadvisor.network/#technology" },
-          { "@type": "ListItem", "position": 4, "name": "Contacto", "item": "https://pixadvisor.network/#contact" }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué cultivos trabajan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "11 cultivos: caña de azúcar, soya, maíz, sorgo, girasol, chía, tomate, pimentón, papa, maracuyá y palta — con calibraciones específicas por etapa fenológica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué satélites utilizan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sentinel-2 (10m, 5 días), Landsat 8/9 (30m, 16 días) y Planet (3m, diario). Procesamos en Google Earth Engine con 20+ índices espectrales (NDVI, NDRE, EVI, NDMI, MTCI...)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona la prescripción variable VRT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generamos mapas en formato shapefile o ISOBUS compatibles con maquinaria John Deere, Case, Massey, AGCO y Trimble. Cada zona recibe la dosis óptima de N, P, K, cal o yeso según su análisis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué precisión GPS tienen los muestreos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La app PIX Muestreo promedia varias lecturas GPS por punto y registra la precisión lograda; con un celular a cielo abierto lo habitual es alrededor de 5 m. Cada punto se valida contra la zona de manejo planificada antes de confirmar la colecta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar mi propio laboratorio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Aceptamos resultados de cualquier laboratorio en CSV o PDF. También integramos directamente con IBRA megalab y otros laboratorios brasileños y bolivianos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto demora el primer informe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Diagnóstico satelital inicial: 48-72h. Informe completo de fertilidad con prescripción VRT: 7-14 días según tiempos de laboratorio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Las biofábricas on-farm son rentables?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Producir Trichoderma, Bacillus, Beauveria o Metarhizium en finca cuesta 5-10× menos que comprarlo, con calidad equivalente bajo nuestros protocolos. Payback típico: 1 zafra para fincas >500 ha."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Trabajan con drones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí — detección de malezas con IA, conteo de plantas, restitución de líneas en caña y mapeo altimétrico ALOS/SRTM. Compatible con DJI Mavic, Phantom, Matrice y P4 Multispectral."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es el área mínima para contratar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No hay mínimo técnico, pero el ROI típico se materializa desde 50 ha. Para áreas menores recomendamos empezar con un diagnóstico satelital sin compromiso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Mis datos están seguros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Cifrado HTTPS (TLS 1.3), CSP, autenticación 2FA, mínimo privilegio. Cumplimos LGPD (Brasil) y Ley 1581 de protección de datos. Tus datos georreferenciados son tuyos — los usamos solo para prestar el servicio contratado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Aceptan pagos en BRL/BOB/USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí — transferencia bancaria (BOB, BRL, USD) y tarjeta de crédito. Facturación conforme a leyes fiscales bolivianas y brasileñas."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://pixadvisor.network/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Servicios",
+          "item": "https://pixadvisor.network/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tecnología",
+          "item": "https://pixadvisor.network/#technology"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Contacto",
+          "item": "https://pixadvisor.network/#contact"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -874,11 +979,11 @@
           <div class="testimonial-card fade-in">
             <div class="testimonial-stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="sr-only" data-lang-es>5 de 5 estrellas</span><span class="sr-only" data-lang-pt>5 de 5 estrelas</span></div>
             <p class="testimonial-quote">
-              <span data-lang-es>"La prescripción VRT optimizó la siembra y fertilización de nuestra soja. Vimos un aumento de 12% en productividad en la primera zafra."</span>
+              <span data-lang-es>"La prescripción VRT optimizó la siembra y fertilización de nuestra soya. Vimos un aumento de 12% en productividad en la primera zafra."</span>
               <span data-lang-pt>"A prescrição VRT otimizou a semeadura e fertilização da nossa soja. Vimos um aumento de 12% na produtividade na primeira safra."</span>
             </p>
             <div class="testimonial-crop">
-              <span data-lang-es>Soja</span>
+              <span data-lang-es>Soya</span>
               <span data-lang-pt>Soja</span>
             </div>
             <div class="testimonial-location">Brasil</div>
@@ -1057,23 +1162,23 @@
               <h3>FieldPlanning</h3>
               <ul class="tech-card-features">
                 <li>
-                  <span data-lang-es>Planificación de muestreo por zonas</span>
-                  <span data-lang-pt>Planejamento de amostragem por zonas</span>
+                  <span data-lang-es>Líneas de plantación con altimetría y declividad</span>
+                  <span data-lang-pt>Linhas de plantio com altimetria e declividade</span>
                 </li>
                 <li>
-                  <span data-lang-es>Diseño de rutas optimizadas</span>
-                  <span data-lang-pt>Design de rotas otimizadas</span>
+                  <span data-lang-es>Líneas de terraza</span>
+                  <span data-lang-pt>Linhas de terraço</span>
                 </li>
                 <li>
-                  <span data-lang-es>Cálculo automático de puntos cLHS</span>
-                  <span data-lang-pt>Cálculo automático de pontos cLHS</span>
+                  <span data-lang-es>Líneas de pulverización</span>
+                  <span data-lang-pt>Linhas de pulverização</span>
                 </li>
                 <li>
-                  <span data-lang-es>Exportación a dispositivos de campo</span>
-                  <span data-lang-pt>Exportação para dispositivos de campo</span>
+                  <span data-lang-es>Mapas analíticos para comparar escenarios</span>
+                  <span data-lang-pt>Mapas analíticos para comparar cenários</span>
                 </li>
               </ul>
-              <a href="#contact" class="tech-card-link">
+              <a href="servicios/field-planning.html" class="tech-card-link">
                 <span data-lang-es>Conocer más</span>
                 <span data-lang-pt>Conhecer mais</span>
                 &rarr;
@@ -1089,23 +1194,23 @@
               <h3>FieldMetrics</h3>
               <ul class="tech-card-features">
                 <li>
-                  <span data-lang-es>Índices de vegetación multibanda</span>
-                  <span data-lang-pt>Índices de vegetação multibanda</span>
+                  <span data-lang-es>Mapeo de malezas con IA</span>
+                  <span data-lang-pt>Mapeamento de plantas daninhas com IA</span>
                 </li>
                 <li>
-                  <span data-lang-es>Series temporales automáticas</span>
-                  <span data-lang-pt>Séries temporais automáticas</span>
+                  <span data-lang-es>Regulador de crecimiento a tasa variable</span>
+                  <span data-lang-pt>Regulador de crescimento em taxa variável</span>
                 </li>
                 <li>
-                  <span data-lang-es>Estadísticas zonales por lote</span>
-                  <span data-lang-pt>Estatísticas zonais por lote</span>
+                  <span data-lang-es>Defoliante y desecante a tasa variable</span>
+                  <span data-lang-pt>Desfolhante e dessecante em taxa variável</span>
                 </li>
                 <li>
-                  <span data-lang-es>Detección de anomalías con IA</span>
-                  <span data-lang-pt>Detecção de anomalias com IA</span>
+                  <span data-lang-es>Urea a tasa variable</span>
+                  <span data-lang-pt>Ureia em taxa variável</span>
                 </li>
               </ul>
-              <a href="#contact" class="tech-card-link">
+              <a href="servicios/field-metrics.html" class="tech-card-link">
                 <span data-lang-es>Conocer más</span>
                 <span data-lang-pt>Conhecer mais</span>
                 &rarr;
@@ -1121,23 +1226,23 @@
               <h3>FieldControl</h3>
               <ul class="tech-card-features">
                 <li>
-                  <span data-lang-es>Prescripción VRT automática</span>
-                  <span data-lang-pt>Prescrição VRT automática</span>
+                  <span data-lang-es>Restitución de líneas</span>
+                  <span data-lang-pt>Restituição de linhas</span>
                 </li>
                 <li>
-                  <span data-lang-es>Mapas de aplicación por insumo</span>
-                  <span data-lang-pt>Mapas de aplicação por insumo</span>
+                  <span data-lang-es>Fallas de plantío</span>
+                  <span data-lang-pt>Falhas de plantio</span>
                 </li>
                 <li>
-                  <span data-lang-es>Compatibilidad ISOBUS/Shapefile</span>
-                  <span data-lang-pt>Compatibilidade ISOBUS/Shapefile</span>
+                  <span data-lang-es>Análisis de paralelismo</span>
+                  <span data-lang-pt>Análise de paralelismo</span>
                 </li>
                 <li>
-                  <span data-lang-es>Reportes de costos por hectárea</span>
-                  <span data-lang-pt>Relatórios de custos por hectare</span>
+                  <span data-lang-es>Conteo de plantas</span>
+                  <span data-lang-pt>Contagem de plantas</span>
                 </li>
               </ul>
-              <a href="#contact" class="tech-card-link">
+              <a href="servicios/field-control.html" class="tech-card-link">
                 <span data-lang-es>Conocer más</span>
                 <span data-lang-pt>Conhecer mais</span>
                 &rarr;
@@ -1274,7 +1379,7 @@
           </details>
           <details class="faq-item fade-in">
             <summary><span data-lang-es>¿En qué cultivos trabajan?</span><span data-lang-pt>Em quais cultivos trabalham?</span></summary>
-            <p><span data-lang-es>11 cultivos: caña de azúcar, soja, maíz, sorgo, girasol, chía, tomate, pimentón, papa, maracuyá y palta — con calibraciones específicas por etapa fenológica.</span><span data-lang-pt>11 cultivos: cana-de-açúcar, soja, milho, sorgo, girassol, chia, tomate, pimentão, batata, maracujá e abacate — com calibrações específicas por estádio fenológico.</span></p>
+            <p><span data-lang-es>11 cultivos: caña de azúcar, soya, maíz, sorgo, girasol, chía, tomate, pimentón, papa, maracuyá y palta — con calibraciones específicas por etapa fenológica.</span><span data-lang-pt>11 cultivos: cana-de-açúcar, soja, milho, sorgo, girassol, chia, tomate, pimentão, batata, maracujá e abacate — com calibrações específicas por estádio fenológico.</span></p>
           </details>
           <details class="faq-item fade-in">
             <summary><span data-lang-es>¿Qué satélites utilizan?</span><span data-lang-pt>Quais satélites utilizam?</span></summary>
@@ -1286,7 +1391,7 @@
           </details>
           <details class="faq-item fade-in">
             <summary><span data-lang-es>¿Qué precisión GPS tienen los muestreos?</span><span data-lang-pt>Qual a precisão GPS das amostragens?</span></summary>
-            <p><span data-lang-es>GPS con filtro Kalman y precisión submétrica (±50 cm) en la app PIX Muestreo. Cada punto se valida contra la zona de manejo planificada antes de confirmar la colecta.</span><span data-lang-pt>GPS com filtro Kalman e precisão submétrica (±50 cm) no app PIX Muestreo. Cada ponto é validado contra a zona de manejo planejada antes de confirmar a coleta.</span></p>
+            <p><span data-lang-es>La app PIX Muestreo promedia varias lecturas GPS por punto y registra la precisión lograda; con un celular a cielo abierto lo habitual es alrededor de 5 m. Cada punto se valida contra la zona de manejo planificada antes de confirmar la colecta.</span><span data-lang-pt>O app PIX Muestreo faz a média de várias leituras de GPS por ponto e registra a precisão obtida; com um celular a céu aberto o habitual é em torno de 5 m. Cada ponto é validado contra a zona de manejo planejada antes de confirmar a coleta.</span></p>
           </details>
           <details class="faq-item fade-in">
             <summary><span data-lang-es>¿Puedo usar mi propio laboratorio?</span><span data-lang-pt>Posso usar meu próprio laboratório?</span></summary>
@@ -1314,7 +1419,7 @@
           </details>
           <details class="faq-item fade-in">
             <summary><span data-lang-es>¿Aceptan pagos en BRL/BOB/USD?</span><span data-lang-pt>Aceitam pagamentos em BRL/BOB/USD?</span></summary>
-            <p><span data-lang-es>Sí — transferencia bancaria (BOB, BRL, USD), tarjeta de crédito y criptomonedas (USDT, USDC). Facturación conforme a leyes fiscales bolivianas y brasileñas.</span><span data-lang-pt>Sim — transferência bancária (BOB, BRL, USD), cartão de crédito e criptomoedas (USDT, USDC). Faturamento conforme leis fiscais bolivianas e brasileiras.</span></p>
+            <p><span data-lang-es>Sí — transferencia bancaria (BOB, BRL, USD) y tarjeta de crédito. Facturación conforme a leyes fiscales bolivianas y brasileñas.</span><span data-lang-pt>Sim — transferência bancária (BOB, BRL, USD) e cartão de crédito. Faturamento conforme leis fiscais bolivianas e brasileiras.</span></p>
           </details>
         </div>
       </div>
@@ -1352,9 +1457,17 @@
               <label for="roi-price"><span data-lang-es>Precio cultivo (USD/t)</span><span data-lang-pt>Preço cultivo (USD/t)</span></label>
               <input type="number" id="roi-price" min="0" max="10000" value="380" inputmode="numeric">
             </div>
+            <div class="form-group">
+              <label for="roi-psave"><span data-lang-es>Ahorro de insumos esperado (%)</span><span data-lang-pt>Economia de insumos esperada (%)</span></label>
+              <input type="number" id="roi-psave" min="0" max="60" step="1" value="25" inputmode="decimal">
+            </div>
+            <div class="form-group">
+              <label for="roi-pyield"><span data-lang-es>Aumento de rendimiento esperado (%)</span><span data-lang-pt>Aumento de produtividade esperado (%)</span></label>
+              <input type="number" id="roi-pyield" min="0" max="40" step="1" value="12" inputmode="decimal">
+            </div>
             <p class="roi-disclaimer">
-              <span data-lang-es>Estimación conservadora basada en 25% reducción de insumos y 12% aumento de productividad. Resultados reales varían según cultivo, clima e implementación.</span>
-              <span data-lang-pt>Estimativa conservadora baseada em 25% redução de insumos e 12% aumento de produtividade. Resultados reais variam conforme cultivo, clima e implementação.</span>
+              <span data-lang-es>Simulación, no una garantía: ajusta los dos porcentajes a tu realidad. Es beneficio bruto, sin descontar el costo del servicio; el resultado varía según cultivo, clima e implementación.</span>
+              <span data-lang-pt>Simulação, não uma garantia: ajuste as duas porcentagens à sua realidade. É benefício bruto, sem descontar o custo do serviço; o resultado varia conforme cultivo, clima e implementação.</span>
             </p>
           </div>
           <div class="roi-results fade-in" aria-live="polite" aria-atomic="true">
@@ -1484,7 +1597,8 @@
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <div>
                 <strong>WhatsApp</strong>
-                <p><a href="https://wa.me/59172149171" target="_blank" rel="noopener noreferrer">+591 72149171</a></p>
+                <p><a href="https://wa.me/59172149171" target="_blank" rel="noopener noreferrer">Bolivia: +591 72149171</a></p>
+                <p><a href="https://wa.me/5543999819554" target="_blank" rel="noopener noreferrer">Brasil: +55 43 99981-9554</a></p>
               </div>
             </div>
             <!-- Email -->
@@ -1558,14 +1672,11 @@
             <span data-lang-pt>Agricultura de Precisão</span>
           </p>
           <div class="footer-social">
-            <a href="https://www.facebook.com/pixadvisor" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <a href="https://www.facebook.com/pixadvisor.ap" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
-            <a href="https://www.instagram.com/pixadvisor" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/_pixadvisor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/company/pixadvisor" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
           </div>
         </div>
@@ -1575,11 +1686,11 @@
             <span data-lang-es>Servicios</span>
             <span data-lang-pt>Serviços</span>
           </h4>
-          <a href="#services">GeoLand Advisor</a>
-          <a href="#services">SmartSoil Advisor</a>
-          <a href="#services">NutriBank Advisor</a>
-          <a href="#services">BioIndex Advisor</a>
-          <a href="#services">OnFarm Biofábricas</a>
+          <a href="servicios/geoland-advisor.html">GeoLand Advisor</a>
+          <a href="servicios/smartsoil-advisor.html">SmartSoil Advisor</a>
+          <a href="servicios/nutribank-advisor.html">NutriBank Advisor</a>
+          <a href="servicios/bioindex-advisor.html">BioIndex Advisor</a>
+          <a href="servicios/onfarm-biofabricas.html">OnFarm Biofábricas</a>
         </div>
         <!-- Platform Links -->
         <div class="footer-links">
@@ -1589,9 +1700,9 @@
           </h4>
           <span>PIX Admin</span>
           <span>PIX Muestreo</span>
-          <a href="#technology">FieldPlanning</a>
-          <a href="#technology">FieldMetrics</a>
-          <a href="#technology">FieldControl</a>
+          <a href="servicios/field-planning.html">FieldPlanning</a>
+          <a href="servicios/field-metrics.html">FieldMetrics</a>
+          <a href="servicios/field-control.html">FieldControl</a>
         </div>
         <!-- Contact -->
         <div class="footer-links">
@@ -1599,7 +1710,8 @@
             <span data-lang-es>Contacto</span>
             <span data-lang-pt>Contato</span>
           </h4>
-          <a href="https://wa.me/59172149171" target="_blank" rel="noopener noreferrer">+591 72149171</a>
+          <a href="https://wa.me/59172149171" target="_blank" rel="noopener noreferrer">+591 72149171 (Bolivia)</a>
+          <a href="https://wa.me/5543999819554" target="_blank" rel="noopener noreferrer">+55 43 99981-9554 (Brasil)</a>
           <a href="mailto:contacto@pixadvisor.network">contacto@pixadvisor.network</a>
           <a href="#contact">Santa Cruz, Bolivia</a>
         </div>
@@ -1693,7 +1805,11 @@
       if (typeof window.calcROI === 'function') window.calcROI();
     }
     document.querySelectorAll('.lang-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() { setLanguage(btn.dataset.lang); });
+      btn.addEventListener('click', function() {
+        var lang = btn.dataset.lang;
+        try { localStorage.setItem('pixadvisor-lang', lang); } catch (e) {}
+        location.href = (lang === 'pt' ? '/pt/' : '/') + location.hash;
+      });
     });
     var savedLang = localStorage.getItem('pixadvisor-lang');
     if (savedLang) setLanguage(savedLang);
@@ -1874,8 +1990,8 @@
       var cost = clampInput(document.getElementById('roi-cost'));
       var yld = clampInput(document.getElementById('roi-yield'));
       var price = clampInput(document.getElementById('roi-price'));
-      var savings = ha * cost * 0.25;            // 25% reducción insumos
-      var extraYield = ha * yld * 0.12 * price;  // 12% aumento productividad
+      var savings = ha * cost * clampInput(document.getElementById('roi-psave')) / 100;
+      var extraYield = ha * yld * price * clampInput(document.getElementById('roi-pyield')) / 100;
       var total = savings + extraYield;
       var locale = document.documentElement.lang === 'pt' ? 'pt-BR' : 'es-BO';
       var fmt = function(v) { return '$' + Math.round(v).toLocaleString(locale); };
@@ -1883,7 +1999,7 @@
       document.getElementById('roi-extra').textContent = fmt(extraYield);
       document.getElementById('roi-total').textContent = fmt(total);
     }
-    ['roi-ha','roi-cost','roi-yield','roi-price'].forEach(function(id) {
+    ['roi-ha','roi-cost','roi-yield','roi-price','roi-psave','roi-pyield'].forEach(function(id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('input', calcROI);
     });

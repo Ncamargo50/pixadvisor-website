@@ -8,3 +8,4 @@ Thumbs.db
 img/pdf-extract-*.jpg
 .impeccable/
 _pix_audit_src.tgz
+!tools/*.py

@@ -583,7 +583,7 @@ class InterpretationEngine {
     if (CTC === null || currentV === null) {
       return {
         needed: null, dose_t_ha: 0, targetV,
-        msg: 'Faltan CTC/H+Al (o Ca, Mg, K) para calcular encalado. Cargá CTC y V%, o SB/Ca+Mg+K y H+Al.'
+        msg: 'Faltan CTC/H+Al (o Ca, Mg, K) para calcular encalado. Carga CTC y V%, o SB/Ca+Mg+K y H+Al.'
       };
     }
 
@@ -630,7 +630,7 @@ class InterpretationEngine {
     if (Ca_sub === null && Al_sub === null) {
       return {
         needed: null, dose_t_ha: 0,
-        msg: 'Sin datos de subsuelo (20-40 cm): no se puede evaluar necesidad de yeso. Cargá Ca y Al de 20-40 cm.'
+        msg: 'Sin datos de subsuelo (20-40 cm): no se puede evaluar necesidad de yeso. Carga Ca y Al de 20-40 cm.'
       };
     }
 

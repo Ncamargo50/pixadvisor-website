@@ -3063,7 +3063,7 @@ class PixAdmin {
 
   saveNewClient() {
     const name = document.getElementById('newClientName').value;
-    if (!name) { this.toast('Ingresá el nombre del cliente', 'warning'); return; }
+    if (!name) { this.toast('Ingresa el nombre del cliente', 'warning'); return; }
     if (!this._clients) this._clients = [];
     this._clients.push({
       name,
@@ -3261,7 +3261,7 @@ class PixAdmin {
           grid = Array.isArray(json) ? json : json.grid;
           cellSize = json.cellSize || json.cellsize || 30;
         } else {
-          this.toast('GeoTIFF no soportado en el navegador: exportá el MDE como ASCII grid (.asc) desde QGIS.', 'warning');
+          this.toast('GeoTIFF no soportado en el navegador: exporta el MDE como ASCII grid (.asc) desde QGIS.', 'warning');
           return;
         }
         if (!grid || !grid.length || !grid[0].length) throw new Error('MDE vacío');
@@ -3294,12 +3294,12 @@ class PixAdmin {
     document.getElementById('demMinElev').textContent = '185';
     document.getElementById('demMaxElev').textContent = '212';
     document.getElementById('demDelta').textContent = '27m';
-    this.toast('Panel MDE demo (solo visual). Importá un .asc real para usar TWI.', 'warning');
+    this.toast('Panel MDE demo (solo visual). Importa un .asc real para usar TWI.', 'warning');
   }
 
   generateManagementZonesV3() {
     if (!this.fieldPolygon || this.samples.length === 0) {
-      this.toast('Cargá perímetro y muestras primero', 'warning');
+      this.toast('Carga perímetro y muestras primero', 'warning');
       return;
     }
 
@@ -3319,7 +3319,7 @@ class PixAdmin {
     });
 
     if (layers.length === 0) {
-      this.toast('Seleccioná al menos una variable', 'warning');
+      this.toast('Selecciona al menos una variable', 'warning');
       return;
     }
 
@@ -3382,7 +3382,7 @@ class PixAdmin {
         config.demCellSize = this._demCellSize || 30;
         config.twiWeight = parseInt(document.getElementById('mzTWIWeight')?.value || '40') / 100;
       } else {
-        disabledLayers.push('Capa TWI desactivada: no hay MDE cargado (importá un .asc real).');
+        disabledLayers.push('Capa TWI desactivada: no hay MDE cargado (importa un .asc real).');
       }
     }
 
@@ -3577,7 +3577,7 @@ class PixAdmin {
   }
 
   generateSamplingPlan() {
-    if (!this.fieldPolygon) { this.toast('Cargá perímetro primero', 'warning'); return; }
+    if (!this.fieldPolygon) { this.toast('Carga perímetro primero', 'warning'); return; }
     if (typeof SamplingEngine === 'undefined') { this.toast('Motor de muestreo no disponible', 'danger'); return; }
 
     const method = this._samplingMethod || 'grid';

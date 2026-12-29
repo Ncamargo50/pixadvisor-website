@@ -1,97 +1,180 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
   <url>
     <loc>https://pixadvisor.network/</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/"/>
-    <xhtml:link rel="alternate" hreflang="es-BO" href="https://pixadvisor.network/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://pixadvisor.network/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/"/>
   </url>
-
   <url>
-    <loc>https://pixadvisor.network/servicios/geoland-advisor.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://pixadvisor.network/servicios/smartsoil-advisor.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://pixadvisor.network/servicios/checksoil-advisor.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://pixadvisor.network/servicios/nutribank-advisor.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://pixadvisor.network/pt/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/"/>
   </url>
   <url>
     <loc>https://pixadvisor.network/servicios/bioindex-advisor.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/bioindex-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/bioindex-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/bioindex-advisor.html"/>
   </url>
   <url>
-    <loc>https://pixadvisor.network/servicios/watersoil-advisor.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://pixadvisor.network/pt/servicios/bioindex-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/bioindex-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/bioindex-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/bioindex-advisor.html"/>
   </url>
   <url>
     <loc>https://pixadvisor.network/servicios/checkleaf-advisor.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/checkleaf-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/checkleaf-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/checkleaf-advisor.html"/>
   </url>
   <url>
-    <loc>https://pixadvisor.network/servicios/onfarm-biofabricas.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://pixadvisor.network/pt/servicios/checkleaf-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/checkleaf-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/checkleaf-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/checkleaf-advisor.html"/>
   </url>
   <url>
-    <loc>https://pixadvisor.network/servicios/field-planning.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://pixadvisor.network/servicios/checksoil-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/checksoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/checksoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/checksoil-advisor.html"/>
   </url>
   <url>
-    <loc>https://pixadvisor.network/servicios/field-metrics.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://pixadvisor.network/pt/servicios/checksoil-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/checksoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/checksoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/checksoil-advisor.html"/>
   </url>
   <url>
     <loc>https://pixadvisor.network/servicios/field-control.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/field-control.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/field-control.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/field-control.html"/>
   </url>
-
+  <url>
+    <loc>https://pixadvisor.network/pt/servicios/field-control.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/field-control.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/field-control.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/field-control.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/servicios/field-metrics.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/field-metrics.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/field-metrics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/field-metrics.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/pt/servicios/field-metrics.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/field-metrics.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/field-metrics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/field-metrics.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/servicios/field-planning.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/field-planning.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/field-planning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/field-planning.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/pt/servicios/field-planning.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/field-planning.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/field-planning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/field-planning.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/servicios/geoland-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/geoland-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/geoland-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/geoland-advisor.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/pt/servicios/geoland-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/geoland-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/geoland-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/geoland-advisor.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/servicios/nutribank-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/nutribank-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/nutribank-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/nutribank-advisor.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/pt/servicios/nutribank-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/nutribank-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/nutribank-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/nutribank-advisor.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/servicios/onfarm-biofabricas.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/onfarm-biofabricas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/onfarm-biofabricas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/onfarm-biofabricas.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/pt/servicios/onfarm-biofabricas.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/onfarm-biofabricas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/onfarm-biofabricas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/onfarm-biofabricas.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/servicios/smartsoil-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/smartsoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/smartsoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/smartsoil-advisor.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/pt/servicios/smartsoil-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/smartsoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/smartsoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/smartsoil-advisor.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/servicios/watersoil-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/watersoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/watersoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/watersoil-advisor.html"/>
+  </url>
+  <url>
+    <loc>https://pixadvisor.network/pt/servicios/watersoil-advisor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/watersoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/watersoil-advisor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/watersoil-advisor.html"/>
+  </url>
   <url>
     <loc>https://pixadvisor.network/privacidad.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://pixadvisor.network/terminos.html</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-28</lastmod>
   </url>
-
 </urlset>

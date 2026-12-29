@@ -2068,7 +2068,7 @@ async function submitTechnician() {
       try {
         await authFetch('tech-set-password', { id: newId, password });
       } catch (e) {
-        toast('Técnico creado pero sin contraseña: ' + e.message + '. Usá "Reset PW".', 'warn');
+        toast('Técnico creado pero sin contraseña: ' + e.message + '. Usa "Reset PW".', 'warn');
       }
       _logAudit({ action: 'create_tech', target_type: 'technician', target_id: newId, target_name: fullName, details: { username, role: body.role } });
       toast('Técnico creado');
@@ -2087,7 +2087,7 @@ async function submitTechnician() {
 function _requireRole(...allowed) {
   if (!_adminUser) { pixAlert('Sesión expirada'); dashLogout(); return false; }
   if (!allowed.includes(_adminUser.role)) {
-    toast('No tenés permisos para esta acción (rol: ' + _adminUser.role + ')', 'err');
+    toast('No tienes permisos para esta acción (rol: ' + _adminUser.role + ')', 'err');
     return false;
   }
   return true;
@@ -2215,7 +2215,7 @@ async function resetTechPassword(id, name) {
 async function deleteTechnician(id, name) {
   if (!_requireRole('admin','supervisor')) return;
   // P0-7: soft-delete by default (preserves FK + history). Admin can opt-in to hard delete.
-  if (!await pixConfirm('Desactivar técnico "' + name + '"?\n\nEl técnico ya no aparecerá ni podrá iniciar sesión. Sus datos históricos se conservan. Para eliminar definitivamente usá "Borrar permanente".')) return;
+  if (!await pixConfirm('Desactivar técnico "' + name + '"?\n\nEl técnico ya no aparecerá ni podrá iniciar sesión. Sus datos históricos se conservan. Para eliminar definitivamente usa "Borrar permanente".')) return;
   try {
     const now = new Date().toISOString();
     await supaPost('/technicians?id=eq.' + id + '&select=id', { active: false, deleted_at: now, updated_at: now }, 'PATCH');
@@ -2236,7 +2236,7 @@ async function deleteTechnician(id, name) {
 // Hard delete — only admin role, requires double confirmation, only on already-soft-deleted techs
 async function purgeTechnician(id, name) {
   if (!_requireRole('admin')) return;
-  const typed = await pixPrompt('BORRAR PERMANENTE "' + name + '"\n\nEsta acción NO se puede deshacer. Escribí el username del técnico para confirmar:');
+  const typed = await pixPrompt('BORRAR PERMANENTE "' + name + '"\n\nEsta acción NO se puede deshacer. Escribe el username del técnico para confirmar:');
   if (typed == null) return;
   const tech = (_techsCache || []).find(x => x.id === id);
   if (!tech || typed.trim() !== tech.username) {
@@ -2540,7 +2540,7 @@ function renderAdmins(admins) {
     const activeBadge = a.active ? 'badge-green' : 'badge-red';
     const isSelf = _adminUser && _adminUser.id === a.id;
     return `<tr>
-      <td><strong>${esc(a.username)}</strong>${isSelf ? ' <small style="color:var(--green)">(vos)</small>' : ''}</td>
+      <td><strong>${esc(a.username)}</strong>${isSelf ? ' <small style="color:var(--green)">(tú)</small>' : ''}</td>
       <td>${esc(a.full_name || '—')}</td>
       <td>${esc(a.email || '—')}</td>
       <td><span class="badge ${roleMap[a.role] || 'badge-teal'}">${esc(a.role)}</span></td>
@@ -2654,12 +2654,12 @@ async function setupTotp(id, username) {
   const otpauth = `otpauth://totp/${label}?secret=${secret}&issuer=${issuer}&algorithm=SHA1&digits=6&period=30`;
   const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(otpauth);
   // Modal-like flow using a custom dialog
-  const html = `<div style="text-align:center"><h3 style="margin:0 0 8px">Configurar 2FA</h3><p style="font-size:12px;color:var(--muted);margin-bottom:12px">Escaneá este QR con Google Authenticator o Authy, luego ingresá el código de 6 dígitos.</p><img src="${qrUrl}" alt="QR" style="display:block;margin:0 auto 12px;border:8px solid white;border-radius:8px"><div style="font-size:11px;color:var(--muted);margin-bottom:8px;word-break:break-all">Secret: <code>${secret}</code></div></div>`;
+  const html = `<div style="text-align:center"><h3 style="margin:0 0 8px">Configurar 2FA</h3><p style="font-size:12px;color:var(--muted);margin-bottom:12px">Escaneá este QR con Google Authenticator o Authy, luego ingresa el código de 6 dígitos.</p><img src="${qrUrl}" alt="QR" style="display:block;margin:0 auto 12px;border:8px solid white;border-radius:8px"><div style="font-size:11px;color:var(--muted);margin-bottom:8px;word-break:break-all">Secret: <code>${secret}</code></div></div>`;
   // Show in inputModal with override
   const code = await _customDialog(html, 'numeric');
   if (!code) return;
   if (!(await pixTotpVerify(secret, code.trim()))) {
-    toast('Código incorrecto. Intentá de nuevo.', 'err');
+    toast('Código incorrecto. Intenta de nuevo.', 'err');
     return;
   }
   try {
@@ -3071,7 +3071,7 @@ async function writeFile(dir, filename, content) {
 
 async function exportReports() {
   if (!window.showDirectoryPicker) {
-    await pixAlert('Tu navegador no soporta File System Access API. Usá Google Chrome actualizado.');
+    await pixAlert('Tu navegador no soporta File System Access API. Usa Google Chrome actualizado.');
     return;
   }
 

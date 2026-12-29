@@ -17,6 +17,8 @@ HTML/CSS/JS vanilla, sin build. PWA con Service Worker.
 - `index.html` — home monolítica: CSS en `css/main.css`, JS **inline al final del body**.
 - `css/main.css` — sistema de diseño (tokens en `:root`).
 - `servicios/*.html` — 11 páginas de servicio + `servicios/styles.css` (comparten tokens/estilo con la home).
+- `pt/` — versión en portugués para Brasil, **GENERADA** con `python tools/build_pt.py` (metadatos en `tools/meta_pt.json`). No editar a mano: corregir la página en español y regenerar.
+- `404.html` — página de error propia.
 - `img/` — assets; **servir siempre `.webp`**.
 - `pix-admin/`, `pix-muestreo/` — subapps aparte (tienen su propio deploy/lógica; no tocarlas al trabajar la web pública).
 
@@ -28,7 +30,7 @@ HTML/CSS/JS vanilla, sin build. PWA con Service Worker.
 - **Evitar "tells" de UI generada por IA**: nada de barras de acento laterales (`border-left`) en tarjetas, ni texto con degradado (`background-clip:text`). Usar bordes cohesivos + subrayado de degradado corto para acentos.
 
 ## Convenciones de código
-- **Bilingüe**: cada texto en `<span data-lang-es>…</span><span data-lang-pt>…</span>`. El CSS oculta el idioma inactivo (`[data-lang-pt]{display:none}`; `html[lang="pt"]` invierte). El conmutador solo cambia `document.documentElement.lang` (+ título de pestaña + `localStorage`).
+- **Bilingüe**: cada texto en `<span data-lang-es>…</span><span data-lang-pt>…</span>`. El CSS oculta el idioma inactivo (`[data-lang-pt]{display:none}`; `html[lang="pt"]` invierte). Cada idioma tiene su URL: el conmutador navega entre `/…` y `/pt/…`.
 - Español **boliviano**: "soya" (no "soja").
 - **Fallback sin JS**: el contenido `.fade-in` solo se oculta bajo la clase `.js` (se agrega en `<head>` por JS). Nunca dejar la página en blanco si el JS no corre.
 - **Canonical/`og:url`/JSON-LD `url`** de servicios: `https://pixadvisor.network/servicios/<archivo>.html` (SIN `/img/`).

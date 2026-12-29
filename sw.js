@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pixadvisor-v4';
+const CACHE_NAME = 'pixadvisor-v5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

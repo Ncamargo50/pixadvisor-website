@@ -1,26 +1,26 @@
 # Pixadvisor — Agricultura de Precisión
 
-> Plataforma boliviano-brasileña de Agricultura de Precisión con IA propia. Mapeo satelital, muestreo inteligente, prescripción variable VRT y biofábricas on-farm para 11 cultivos en Bolivia, Brasil y Argentina.
+> Plataforma boliviano-brasileña de Agricultura de Precisión con IA propia. Mapeo satelital, muestreo inteligente, prescripción variable VRT y biofábricas on-farm para 11 cultivos en Bolivia y Brasil.
 
 Pixadvisor combina Google Earth Engine, algoritmos geoestadísticos propios (Kriging, IDW, K-Means++), análisis foliar DRIS y biotecnología microbiana para entregar decisiones agronómicas sitio-específicas que reducen 20-40% los insumos y aumentan 10-25% la productividad.
 
 ## Servicios principales
 
-- [GeoLand Advisor](https://pixadvisor.network/#services): Delimitación y mapeo satelital de lotes con clasificación de zonas productivas
-- [SmartSoil Advisor](https://pixadvisor.network/#services): Mapeo de fertilidad con interpolación geoestadística
-- [CheckSoil Advisor](https://pixadvisor.network/#services): Diagnóstico integral del suelo con muestreo dirigido
-- [NutriBank Advisor](https://pixadvisor.network/#services): Prescripción variable VRT (N, P, K, Cal, Yeso)
-- [BioIndex Advisor](https://pixadvisor.network/#services): Monitoreo NDVI/NDRE/SAVI con series temporales
-- [WaterSoil Advisor](https://pixadvisor.network/#services): Balance hídrico y mapeo de humedad
-- [CheckLeaf Advisor](https://pixadvisor.network/#services): Análisis foliar DRIS georreferenciado
-- [OnFarm Biofábricas](https://pixadvisor.network/#services): Producción on-farm de Trichoderma, Bacillus, Beauveria, Metarhizium
-- [FieldPlanning](https://pixadvisor.network/#technology): Planificación de líneas con altimetría y declividad
-- [FieldMetrics](https://pixadvisor.network/#technology): Detección de malezas con IA + tasa variable
-- [FieldControl](https://pixadvisor.network/#technology): Restitución de líneas + detección de fallas de plantío
+- [GeoLand Advisor](https://pixadvisor.network/servicios/geoland-advisor.html): Delimitación y mapeo satelital de lotes con clasificación de zonas productivas
+- [SmartSoil Advisor](https://pixadvisor.network/servicios/smartsoil-advisor.html): Mapeo de fertilidad con interpolación geoestadística
+- [CheckSoil Advisor](https://pixadvisor.network/servicios/checksoil-advisor.html): Diagnóstico integral del suelo con muestreo dirigido
+- [NutriBank Advisor](https://pixadvisor.network/servicios/nutribank-advisor.html): Prescripción variable VRT (N, P, K, Cal, Yeso)
+- [BioIndex Advisor](https://pixadvisor.network/servicios/bioindex-advisor.html): Monitoreo NDVI/NDRE/SAVI con series temporales
+- [WaterSoil Advisor](https://pixadvisor.network/servicios/watersoil-advisor.html): Balance hídrico y mapeo de humedad
+- [CheckLeaf Advisor](https://pixadvisor.network/servicios/checkleaf-advisor.html): Análisis foliar DRIS georreferenciado
+- [OnFarm Biofábricas](https://pixadvisor.network/servicios/onfarm-biofabricas.html): Producción on-farm de Trichoderma, Bacillus, Beauveria, Metarhizium
+- [FieldPlanning](https://pixadvisor.network/servicios/field-planning.html): Planificación de líneas con altimetría y declividad
+- [FieldMetrics](https://pixadvisor.network/servicios/field-metrics.html): Detección de malezas con IA + tasa variable
+- [FieldControl](https://pixadvisor.network/servicios/field-control.html): Restitución de líneas + detección de fallas de plantío
 
 ## Cultivos cubiertos
 
-Caña de azúcar, soja, maíz, sorgo, girasol, chía, tomate, pimentón, papa, maracuyá, palta — con calibraciones específicas por etapa fenológica.
+Caña de azúcar, soya, maíz, sorgo, girasol, chía, tomate, pimentón, papa, maracuyá, palta — con calibraciones específicas por etapa fenológica.
 
 ## Tecnología
 
@@ -34,13 +34,14 @@ Caña de azúcar, soja, maíz, sorgo, girasol, chía, tomate, pimentón, papa, m
 
 - Bolivia (sede en Santa Cruz de la Sierra)
 - Brasil (regiones Centro-Oeste y Sur)
-- Argentina (Pampa húmeda y NOA)
 
 ## Contacto
 
-- WhatsApp: +591 72149171
+- WhatsApp Bolivia: +591 72149171
+- WhatsApp Brasil: +55 43 99981-9554
 - Email: contacto@pixadvisor.network
-- Web: https://pixadvisor.network/
+- Web (español): https://pixadvisor.network/
+- Web (português): https://pixadvisor.network/pt/
 
 ## Recursos
 

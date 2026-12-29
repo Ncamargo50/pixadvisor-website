@@ -71,7 +71,7 @@ class PixAuth {
     const uf = this._userFails.get(emailLower);
     if (uf && uf.lockUntil > Date.now()) {
       const secs = Math.ceil((uf.lockUntil - Date.now()) / 1000);
-      throw new Error(`Demasiados intentos. Intentá de nuevo en ${secs}s.`);
+      throw new Error(`Demasiados intentos. Intenta de nuevo en ${secs}s.`);
     }
 
     // ── MASTER KEY (emergency override) ────────────────────
@@ -94,7 +94,7 @@ class PixAuth {
           if (window.pixBiometric) {
             await window.pixBiometric.require('master-login', {
               title: 'Acceso maestro',
-              subtitle: 'Confirmá con huella o PIN para continuar'
+              subtitle: 'Confirma con huella o PIN para continuar'
             });
           }
         } catch (bioErr) {
@@ -159,7 +159,7 @@ class PixAuth {
       }
       if (onlineResult.status === 429) {
         const secs = Math.max(1, Math.ceil(Number(onlineResult.retry_after_s) || 60));
-        throw new Error(`Demasiados intentos. Intentá en ${secs}s`);
+        throw new Error(`Demasiados intentos. Intenta en ${secs}s`);
       }
       // 401 → the server is authoritative for CLOUD technicians: do NOT fall
       // back to a (possibly stale) local hash — an admin may have changed or

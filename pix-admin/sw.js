@@ -1,6 +1,6 @@
 // PIX Admin - Service Worker for PWA
 // IMPORTANT: Keep CACHE_NAME in sync with PIX_VERSION in js/utils.js
-const CACHE_NAME = 'pix-admin-v3.5.0';
+const CACHE_NAME = 'pix-admin-v3.5.1';
 
 // Assets propios: DEBEN cachearse (addAll: si falla uno, se reintenta el install).
 const CORE_ASSETS = [

@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<!-- Security headers via meta http-equiv (GitHub Pages doesn't process _headers; full HSTS/X-Frame/Permissions-Policy require Cloudflare proxy) -->
+<meta content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://www.clarity.ms; frame-src 'self' https://www.googletagmanager.com; base-uri 'self'; form-action 'self' https://wa.me; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="#0D9488" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#0F766E" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="telephone=no" name="format-detection"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Pixadvisor" name="apple-mobile-web-app-title"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="Pixadvisor" name="application-name"/>
+<meta content="#0D9488" name="msapplication-TileColor"/>
+<meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/>
+<meta content="index, follow" name="googlebot"/>
+<meta content="Pixadvisor" name="author"/>
+<meta content="BO-S" name="geo.region"/>
+<meta content="Santa Cruz, Bolivia" name="geo.placename"/>
+<meta content="-17.783327;-63.182140" name="geo.position"/>
+<meta content="-17.783327, -63.182140" name="ICBM"/>
+<meta content="Agricultura de Precisão com IA própria: mapeamento por satélite, amostragem de solo, drones e prescrição em taxa variável. Brasil e Bolívia." name="description"/>
+
+<meta content="Pixadvisor" property="og:site_name"/>
+<meta content="Pixadvisor — Agricultura de Precisão com IA própria | Brasil e Bolívia" property="og:title"/>
+<meta content="Agricultura de Precisão com IA própria: mapeamento por satélite, amostragem de solo, drones e prescrição em taxa variável. Brasil e Bolívia." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://pixadvisor.network/img/og-cover.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Pixadvisor - Agricultura de Precisión" property="og:image:alt"/>
+<meta content="https://pixadvisor.network/pt/" property="og:url"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="es_BO" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Pixadvisor — Agricultura de Precisão com IA própria | Brasil e Bolívia" name="twitter:title"/>
+<meta content="Agricultura de Precisão com IA própria: mapeamento por satélite, amostragem de solo, drones e prescrição em taxa variável. Brasil e Bolívia." name="twitter:description"/>
+<meta content="https://pixadvisor.network/img/og-cover.jpg" name="twitter:image"/>
+<meta content="Pixadvisor - Agricultura de Precisión" name="twitter:image:alt"/>
+<link href="/img/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/img/favicon.png" rel="icon" sizes="16x16" type="image/png"/>
+<link href="/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/manifest.json" rel="manifest"/>
+<link href="https://pixadvisor.network/pt/" rel="canonical"/>
+<link href="https://pixadvisor.network/" hreflang="es" rel="alternate"/>
+<link href="https://pixadvisor.network/pt/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://pixadvisor.network/" hreflang="x-default" rel="alternate"/>
+<title>Pixadvisor — Agricultura de Precisão com IA própria | Brasil e Bolívia</title>
+<!-- Analytics config — set real IDs to enable GA4 + Microsoft Clarity -->
+<script>
+    // Replace the placeholders below with your real IDs to activate tracking.
+    window.PIXADVISOR_ANALYTICS = {
+      ga4Id:    '',  // e.g. 'G-ABC1234567'
+      clarityId:''   // e.g. 'abcd1234ef'
+    };
+    // Marca el documento como JS-habilitado: el contenido .fade-in solo se oculta
+    // cuando este flag existe, así sin JS la página se ve completa (no en blanco).
+    document.documentElement.classList.add('js');
+    // Consent Mode v2 — denied by default until user accepts cookie banner
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('consent', 'default', {
+      ad_storage:           'denied',
+      ad_user_data:         'denied',
+      ad_personalization:   'denied',
+      analytics_storage:    'denied',
+      functionality_storage:'granted',
+      security_storage:     'granted',
+      wait_for_update: 500
+    });
+    (function(){
+      var cfg = window.PIXADVISOR_ANALYTICS || {};
+      if (cfg.ga4Id && /^G-[A-Z0-9]{8,}$/.test(cfg.ga4Id)) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.ga4Id;
+        document.head.appendChild(s);
+        gtag('config', cfg.ga4Id, { anonymize_ip: true, send_page_view: true });
+      }
+      if (cfg.clarityId && /^[a-z0-9]{8,}$/i.test(cfg.clarityId)) {
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", cfg.clarityId);
+      }
+    })();
+  </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://wa.me" rel="dns-prefetch"/>
+<link href="https://www.google-analytics.com" rel="dns-prefetch"/>
+<link as="image" fetchpriority="high" href="/vista_aerea_ap_hd.webp" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Public+Sans:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Public+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/></noscript>
+<link href="/css/main.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://pixadvisor.network/#organization", "name": "Pixadvisor", "url": "https://pixadvisor.network/", "logo": {"@type": "ImageObject", "url": "https://pixadvisor.network/img/icon-512.png", "width": 512, "height": 512}, "description": "Agricultura de Precisión con IA propia — Mapeo satelital, muestreo inteligente, prescripción variable VRT y biofábricas on-farm.", "foundingDate": "2024", "founder": {"@type": "Person", "name": "Nilton Camargo"}, "areaServed": [{"@type": "Country", "name": "Bolivia"}, {"@type": "Country", "name": "Brasil"}], "knowsAbout": ["Agricultura de Precisión", "NDVI", "NDRE", "Kriging", "Zonas de Manejo", "Prescripción Variable VRT", "Google Earth Engine", "Sentinel-2", "Biofábricas", "Trichoderma", "Bacillus", "DRIS", "Análisis Foliar"], "contactPoint": [{"@type": "ContactPoint", "telephone": "+591-72149171", "contactType": "sales", "areaServed": ["BO", "BR"], "availableLanguage": ["Spanish", "Portuguese"]}, {"@type": "ContactPoint", "telephone": "+55-43-99981-9554", "contactType": "sales", "areaServed": ["BR"], "availableLanguage": ["Portuguese", "Spanish"]}], "sameAs": ["https://www.facebook.com/pixadvisor.ap", "https://www.instagram.com/_pixadvisor/"]}, {"@type": "LocalBusiness", "@id": "https://pixadvisor.network/#localbusiness", "name": "Pixadvisor — Agricultura de Precisión", "image": "https://pixadvisor.network/img/og-cover.jpg", "url": "https://pixadvisor.network/", "telephone": "+591-72149171", "email": "contacto@pixadvisor.network", "priceRange": "$$", "address": {"@type": "PostalAddress", "addressLocality": "Santa Cruz de la Sierra", "addressRegion": "Santa Cruz", "addressCountry": "BO"}, "geo": {"@type": "GeoCoordinates", "latitude": -17.783327, "longitude": -63.18214}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}]}, {"@type": "WebSite", "@id": "https://pixadvisor.network/#website", "url": "https://pixadvisor.network/", "name": "Pixadvisor", "publisher": {"@id": "https://pixadvisor.network/#organization"}, "inLanguage": ["es-BO", "pt-BR"]}, {"@type": "FAQPage", "@id": "https://pixadvisor.network/pt/#faq", "mainEntity": [{"@type": "Question", "name": "O que é agricultura de precisão?", "acceptedAnswer": {"@type": "Answer", "text": "É um sistema de manejo agrícola que usa dados satelitais, sensores, GPS e IA para decisões sítio-específicas. Resultado típico: 20-40% menos insumos e 10-25% mais produtividade."}}, {"@type": "Question", "name": "Em quais cultivos trabalham?", "acceptedAnswer": {"@type": "Answer", "text": "11 cultivos: cana-de-açúcar, soja, milho, sorgo, girassol, chia, tomate, pimentão, batata, maracujá e abacate — com calibrações específicas por estádio fenológico."}}, {"@type": "Question", "name": "Quais satélites utilizam?", "acceptedAnswer": {"@type": "Answer", "text": "Sentinel-2 (10m, 5 dias), Landsat 8/9 (30m, 16 dias) e Planet (3m, diário). Processamos no Google Earth Engine com 20+ índices espectrais."}}, {"@type": "Question", "name": "Como funciona a prescrição variável VRT?", "acceptedAnswer": {"@type": "Answer", "text": "Geramos mapas em shapefile ou ISOBUS compatíveis com John Deere, Case, Massey, AGCO e Trimble. Cada zona recebe a dose ótima de N, P, K, calcário ou gesso conforme sua análise."}}, {"@type": "Question", "name": "Qual a precisão GPS das amostragens?", "acceptedAnswer": {"@type": "Answer", "text": "O app PIX Muestreo faz a média de várias leituras de GPS por ponto e registra a precisão obtida; com um celular a céu aberto o habitual é em torno de 5 m. Cada ponto é validado contra a zona de manejo planejada antes de confirmar a coleta."}}, {"@type": "Question", "name": "Posso usar meu próprio laboratório?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Aceitamos resultados de qualquer laboratório em CSV ou PDF. Também integramos diretamente com IBRA megalab e outros laboratórios brasileiros e bolivianos."}}, {"@type": "Question", "name": "Quanto demora o primeiro relatório?", "acceptedAnswer": {"@type": "Answer", "text": "Diagnóstico satelital inicial: 48-72h. Relatório completo de fertilidade com prescrição VRT: 7-14 dias conforme tempos do laboratório."}}, {"@type": "Question", "name": "As biofábricas on-farm são rentáveis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Produzir Trichoderma, Bacillus, Beauveria ou Metarhizium na fazenda custa 5-10× menos que comprar, com qualidade equivalente sob nossos protocolos. Payback típico: 1 safra para fazendas >500 ha."}}, {"@type": "Question", "name": "Trabalham com drones?", "acceptedAnswer": {"@type": "Answer", "text": "Sim — detecção de plantas daninhas com IA, contagem de plantas, restituição de linhas em cana e mapeamento altimétrico ALOS/SRTM. Compatível com DJI Mavic, Phantom, Matrice e P4 Multispectral."}}, {"@type": "Question", "name": "Qual a área mínima para contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Não há mínimo técnico, mas o ROI típico se materializa a partir de 50 ha. Para áreas menores recomendamos começar com um diagnóstico satelital sem compromisso."}}, {"@type": "Question", "name": "Meus dados estão seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Criptografia HTTPS (TLS 1.3), CSP, autenticação 2FA, mínimo privilégio. Cumprimos LGPD (Brasil) e leis de proteção de dados. Seus dados georreferenciados são seus — os usamos apenas para prestar o serviço contratado."}}, {"@type": "Question", "name": "Aceitam pagamentos em BRL/BOB/USD?", "acceptedAnswer": {"@type": "Answer", "text": "Sim — transferência bancária (BOB, BRL, USD) e cartão de crédito. Faturamento conforme leis fiscais bolivianas e brasileiras."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://pixadvisor.network/pt/"}, {"@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://pixadvisor.network/pt/#services"}, {"@type": "ListItem", "position": 3, "name": "Tecnologia", "item": "https://pixadvisor.network/pt/#technology"}, {"@type": "ListItem", "position": 4, "name": "Contato", "item": "https://pixadvisor.network/pt/#contact"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span data-lang-pt="">Ir ao conteúdo principal</span></a>
+<!-- NAV -->
+<nav class="nav">
+<div class="nav-container">
+<a aria-label="Pixadvisor — Inicio" class="nav-logo" href="#">
+<img alt="Pixadvisor — Agricultura de Precisión" decoding="async" fetchpriority="high" height="61" src="/img/logo-negro.webp" width="171"/>
+</a>
+<div class="nav-links">
+<a href="#about">
+
+<span data-lang-pt="">Sobre Nós</span>
+</a>
+<a href="#services">
+
+<span data-lang-pt="">Serviços</span>
+</a>
+<a href="#technology">
+
+<span data-lang-pt="">Tecnologia</span>
+</a>
+<a href="#contact">
+
+<span data-lang-pt="">Contato</span>
+</a>
+<div class="lang-switcher">
+<button aria-label="Español" aria-pressed="false" class="lang-btn" data-lang="es">ES</button>
+<button aria-label="Português" aria-pressed="true" class="lang-btn active" data-lang="pt">PT</button>
+</div>
+</div>
+<button aria-controls="mobileNav" aria-expanded="false" aria-label="Menú de navegación" class="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</button>
+</div>
+<div class="mobile-nav" id="mobileNav">
+<a href="#about">
+
+<span data-lang-pt="">Sobre Nós</span>
+</a>
+<a href="#services">
+
+<span data-lang-pt="">Serviços</span>
+</a>
+<a href="#technology">
+
+<span data-lang-pt="">Tecnologia</span>
+</a>
+<a href="#contact">
+
+<span data-lang-pt="">Contato</span>
+</a>
+<div class="lang-switcher">
+<button class="lang-btn" data-lang="es">ES</button>
+<button class="lang-btn active" data-lang="pt">PT</button>
+</div>
+</div>
+</nav>
+<main id="main" tabindex="-1">
+<!-- 1. HERO -->
+<section class="hero" style="background-image:url('/vista_aerea_ap_hd.webp')">
+<div class="hero-container">
+<div class="hero-badge">
+
+<span data-lang-pt="">Agricultura de Precisão</span>
+</div>
+<h1 class="hero-title">
+
+<span data-lang-pt="">Tecnologia que Transforma<br/>Resultados no Campo</span>
+</h1>
+<p class="hero-subtitle">
+
+<span data-lang-pt="">Mapeamento satelital, amostragem inteligente, IA própria e prescrição variável para maximizar cada hectare da sua operação agrícola.</span>
+</p>
+<div class="hero-ctas">
+<a class="hero-btn-primary" href="https://wa.me/5543999819554?text=Ol%C3%A1%20Pixadvisor%2C%20tenho%20interesse%20em%20uma%20demo%20dos%20servi%C3%A7os." rel="noopener noreferrer" target="_blank">
+
+<span data-lang-pt="">Solicitar Demo</span>
+</a>
+<a class="hero-btn-secondary" href="#services">
+
+<span data-lang-pt="">Ver Serviços</span>
+</a>
+</div>
+<div class="hero-stats">
+<div class="hero-stat">
+<strong>2</strong>
+<span data-lang-pt="">Países</span>
+</div>
+<div class="hero-stat">
+<strong>11</strong>
+<span data-lang-pt="">Culturas</span>
+</div>
+<div class="hero-stat">
+<strong>100%</strong>
+<span data-lang-pt="">Dados Reais</span>
+</div>
+<div class="hero-stat">
+<strong>IA</strong>
+<span data-lang-pt="">Própria</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. PROCESS / HOW IT WORKS -->
+<section class="process" id="process">
+<div class="container">
+<div class="process-header">
+<h2>
+
+<span data-lang-pt="">Como Trabalhamos</span>
+</h2>
+<div class="section-divider"></div>
+<p>
+
+<span data-lang-pt="">5 passos para transformar sua operação agrícola com tecnologia de precisão</span>
+</p>
+</div>
+<div class="process-timeline">
+<!-- Step 1 -->
+<div class="process-step fade-in">
+<div class="process-step-number">1</div>
+<div class="process-step-icon">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+</div>
+<h3 class="process-step-title">
+
+<span data-lang-pt="">Diagnóstico Satelital</span>
+</h3>
+<p class="process-step-text">
+
+<span data-lang-pt="">Avaliamos seu campo por meio de imagens satelitais multibanda para identificar zonas de manejo e variabilidade.</span>
+</p>
+</div>
+<!-- Step 2 -->
+<div class="process-step fade-in">
+<div class="process-step-number">2</div>
+<div class="process-step-icon">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+</div>
+<h3 class="process-step-title">
+
+<span data-lang-pt="">Amostragem de Campo</span>
+</h3>
+<p class="process-step-text">
+
+<span data-lang-pt="">Coleta georreferenciada com PIX Muestreo, otimizando pontos por zona de manejo.</span>
+</p>
+</div>
+<!-- Step 3 -->
+<div class="process-step fade-in">
+<div class="process-step-number">3</div>
+<div class="process-step-icon">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.4V11h3a3 3 0 0 1 3 3v1h1a2 2 0 0 1 2 2v4H1v-4a2 2 0 0 1 2-2h1v-1a3 3 0 0 1 3-3h3V9.4A4 4 0 0 1 8 6a4 4 0 0 1 4-4z"></path></svg>
+</div>
+<h3 class="process-step-title">
+
+<span data-lang-pt="">Análise com IA</span>
+</h3>
+<p class="process-step-text">
+
+<span data-lang-pt="">Algoritmos próprios processam dados satelitais e de campo para gerar recomendações precisas.</span>
+</p>
+</div>
+<!-- Step 4 -->
+<div class="process-step fade-in">
+<div class="process-step-number">4</div>
+<div class="process-step-icon">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" x2="8" y1="2" y2="18"></line><line x1="16" x2="16" y1="6" y2="22"></line></svg>
+</div>
+<h3 class="process-step-title">
+
+<span data-lang-pt="">Prescrição VRT</span>
+</h3>
+<p class="process-step-text">
+
+<span data-lang-pt="">Mapas de aplicação variável prontos para sua maquinaria, otimizando insumos por zona.</span>
+</p>
+</div>
+<!-- Step 5 -->
+<div class="process-step fade-in">
+<div class="process-step-number">5</div>
+<div class="process-step-icon">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</div>
+<h3 class="process-step-title">
+
+<span data-lang-pt="">Monitoramento Contínuo</span>
+</h3>
+<p class="process-step-text">
+
+<span data-lang-pt="">Acompanhamento satelital mês a mês para avaliar resultados e ajustar estratégias.</span>
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. ABOUT -->
+<section class="about" id="about">
+<div class="container">
+<div class="about-grid">
+<div class="about-content fade-in">
+<h2>
+
+<span data-lang-pt="">Agricultura de Precisão com Tecnologia Própria</span>
+</h2>
+<p>
+
+<span data-lang-pt="">Na Pixadvisor combinamos imagens satelitais, inteligência artificial e conhecimento agronômico para entregar soluções que realmente impactam a produtividade do seu campo. Operamos na Bolívia e no Brasil, com experiência em 11 cultivos diferentes.</span>
+</p>
+<p>
+
+<span data-lang-pt="">Nossa plataforma integra desde o diagnóstico satelital até a prescrição variável, passando por amostragem georreferenciada e análise com IA. Tudo em um ecossistema projetado para o agricultor moderno.</span>
+</p>
+<div class="about-stats">
+<div class="stat">
+<div class="stat-number">2</div>
+<div class="stat-label">
+
+<span data-lang-pt="">Países</span>
+</div>
+</div>
+<div class="stat">
+<div class="stat-number">100%</div>
+<div class="stat-label">
+
+<span data-lang-pt="">Dados Reais</span>
+</div>
+</div>
+<div class="stat">
+<div class="stat-number">IA</div>
+<div class="stat-label">
+
+<span data-lang-pt="">Própria</span>
+</div>
+</div>
+</div>
+</div>
+<div class="about-image fade-in">
+<img alt="Agricultura de precisión con drones" decoding="async" height="400" loading="lazy" src="/img/agricultura-precision-drone.webp" width="600"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. SERVICES -->
+<section class="services" id="services">
+<div class="container">
+<div class="services-header">
+<h2>
+
+<span data-lang-pt="">Nossos Serviços</span>
+</h2>
+<div class="section-divider"></div>
+<p>
+
+<span data-lang-pt="">Soluções integrais de agricultura de precisão adaptadas à sua operação</span>
+</p>
+</div>
+<div class="services-grid">
+<!-- Service 1: GeoLand Advisor -->
+<a class="service-card fade-in" href="/pt/servicios/geoland-advisor.html">
+<div class="service-card-img">
+<img alt="GeoLand Advisor - Mapeo de lotes" decoding="async" height="250" loading="lazy" src="/img/paisaje-agricola-ndvi.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-mapping">
+
+<span data-lang-pt="">Mapeamento</span>
+</span>
+<h3>GeoLand Advisor</h3>
+<p>
+
+<span data-lang-pt="">Delimitação e mapeamento de lotes agrícolas com imagens satelitais de alta resolução e classificação de zonas produtivas.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 2: SmartSoil Advisor -->
+<a class="service-card fade-in" href="/pt/servicios/smartsoil-advisor.html">
+<div class="service-card-img">
+<img alt="SmartSoil Advisor - Fertilidad del suelo" decoding="async" height="250" loading="lazy" src="/img/mapeamiento-fertilidad-suelo.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-mapping">
+
+<span data-lang-pt="">Mapeamento</span>
+</span>
+<h3>SmartSoil Advisor</h3>
+<p>
+
+<span data-lang-pt="">Mapeamento de fertilidade do solo com interpolação geoestatística e geração de zonas de manejo para fertilização diferenciada.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 3: CheckSoil Advisor -->
+<a class="service-card fade-in" href="/pt/servicios/checksoil-advisor.html">
+<div class="service-card-img">
+<img alt="CheckSoil Advisor - Diagnóstico de suelos" decoding="async" height="250" loading="lazy" src="/img/servicio-01.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-mapping">
+
+<span data-lang-pt="">Mapeamento</span>
+</span>
+<h3>CheckSoil Advisor</h3>
+<p>
+
+<span data-lang-pt="">Diagnóstico integral do solo com amostragem dirigida por zonas, análise de laboratório e recomendações de correção.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 4: NutriBank Advisor -->
+<a class="service-card fade-in" href="/pt/servicios/nutribank-advisor.html">
+<div class="service-card-img">
+<img alt="NutriBank Advisor - Prescripción nutricional" decoding="async" height="250" loading="lazy" src="/img/mapa-aplicacion-cal.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-nutrition">
+
+<span data-lang-pt="">Nutrição</span>
+</span>
+<h3>NutriBank Advisor</h3>
+<p>
+
+<span data-lang-pt="">Prescrição nutricional variável com mapas VRT para fertilização, calagem e correção, otimizando custos por hectare.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 5: BioIndex Advisor -->
+<a class="service-card fade-in" href="/pt/servicios/bioindex-advisor.html">
+<div class="service-card-img">
+<img alt="BioIndex Advisor - Índices de vegetación" decoding="async" height="250" loading="lazy" src="/img/analisis-salud-vegetacion.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-monitoring">
+
+<span data-lang-pt="">Monitoramento</span>
+</span>
+<h3>BioIndex Advisor</h3>
+<p>
+
+<span data-lang-pt="">Monitoramento de saúde vegetal com índices NDVI, NDRE, SAVI e séries temporais para detectar estresse antes que seja visível.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 6: WaterSoil Advisor -->
+<a class="service-card fade-in" href="/pt/servicios/watersoil-advisor.html">
+<div class="service-card-img">
+<img alt="WaterSoil Advisor - Gestión hídrica" decoding="async" height="250" loading="lazy" src="/img/agricultura-precision-tecnologia.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-monitoring">
+
+<span data-lang-pt="">Monitoramento</span>
+</span>
+<h3>WaterSoil Advisor</h3>
+<p>
+
+<span data-lang-pt="">Análise de balanço hídrico, mapeamento de umidade do solo e recomendações de irrigação com dados satelitais e de campo.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 7: CheckLeaf Advisor -->
+<a class="service-card fade-in" href="/pt/servicios/checkleaf-advisor.html">
+<div class="service-card-img">
+<img alt="CheckLeaf Advisor - Análisis foliar" decoding="async" height="250" loading="lazy" src="/img/servicio-03.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-nutrition">
+
+<span data-lang-pt="">Nutrição</span>
+</span>
+<h3>CheckLeaf Advisor</h3>
+<p>
+
+<span data-lang-pt="">Diagnóstico foliar georreferenciado com interpretação nutricional e correlação com índices de vegetação satelitais.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 8: OnFarm Biofábricas -->
+<a class="service-card fade-in" href="/pt/servicios/onfarm-biofabricas.html">
+<div class="service-card-img">
+<img alt="OnFarm Biofábricas - Control biológico" decoding="async" height="250" loading="lazy" src="/img/biotanques.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-bio">
+
+<span data-lang-pt="">Biológico</span>
+</span>
+<h3>OnFarm Biofábricas</h3>
+<p>
+
+<span data-lang-pt="">Produção on-farm de biocontroladores e biofertilizantes com monitoramento digital e protocolos de qualidade integrados.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 9: FieldPlanning -->
+<a class="service-card fade-in" href="/pt/servicios/field-planning.html">
+<div class="service-card-img">
+<img alt="FieldPlanning - Planificación inteligente de líneas" decoding="async" height="250" loading="lazy" src="/img/field-planning.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-drones">
+
+<span data-lang-pt="">Drones &amp; IA</span>
+</span>
+<h3>FieldPlanning</h3>
+<p>
+
+<span data-lang-pt="">Geração automática de cenários de linhas de plantio, terraço e pulverização. Algoritmos que consideram altimetria, declividade, chuva e maquinário.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 10: FieldControl -->
+<a class="service-card fade-in" href="/pt/servicios/field-control.html">
+<div class="service-card-img">
+<img alt="FieldControl - Restitución de líneas y fallas" decoding="async" height="250" loading="lazy" src="/img/field-control.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-drones">
+
+<span data-lang-pt="">Drones &amp; IA</span>
+</span>
+<h3>FieldControl</h3>
+<p>
+
+<span data-lang-pt="">Restituição automática de linhas, detecção de falhas de plantio, análise de paralelismo e contagem de plantas. Reduz pisoteio e otimiza colheita mecanizada.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+<!-- Service 11: FieldMetrics -->
+<a class="service-card fade-in" href="/pt/servicios/field-metrics.html">
+<div class="service-card-img">
+<img alt="FieldMetrics - Detección de malezas y tasa variable" decoding="async" height="250" loading="lazy" src="/img/field-metrics.webp" width="400"/>
+</div>
+<div class="service-card-body">
+<span class="service-category cat-drones">
+
+<span data-lang-pt="">Drones &amp; IA</span>
+</span>
+<h3>FieldMetrics</h3>
+<p>
+
+<span data-lang-pt="">Detecção de plantas daninhas com IA, mapeamento para aplicação a taxa variável de herbicidas, regulador de crescimento, desfolhante e ureia. Economia de até 80%.</span>
+</p>
+<span class="service-card-link">
+
+<span data-lang-pt="">Ver mais</span>
+                →
+              </span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- 5. TESTIMONIALS -->
+<section class="testimonials" id="results">
+<div class="container">
+<div class="services-header">
+<h2>
+
+<span data-lang-pt="">Resultados Reais</span>
+</h2>
+<div class="section-divider"></div>
+<p>
+
+<span data-lang-pt="">O que nossos clientes dizem sobre o impacto em suas operações</span>
+</p>
+</div>
+<div class="testimonials-grid">
+<!-- Testimonial 1 -->
+<div class="testimonial-card fade-in">
+<div class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-lang-pt="">5 de 5 estrelas</span></div>
+<p class="testimonial-quote">
+
+<span data-lang-pt="">"Reduzimos 30% o custo de insumos com a prescrição variável. Os mapas VRT da Pixadvisor nos permitiram aplicar calcário somente onde realmente era necessário."</span>
+</p>
+<div class="testimonial-crop">
+
+<span data-lang-pt="">Cana-de-Açúcar</span>
+</div>
+<div class="testimonial-location">Bolivia</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="testimonial-card fade-in">
+<div class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-lang-pt="">5 de 5 estrelas</span></div>
+<p class="testimonial-quote">
+
+<span data-lang-pt="">"A prescrição VRT otimizou a semeadura e fertilização da nossa soja. Vimos um aumento de 12% na produtividade na primeira safra."</span>
+</p>
+<div class="testimonial-crop">
+
+<span data-lang-pt="">Soja</span>
+</div>
+<div class="testimonial-location">Brasil</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="testimonial-card fade-in">
+<div class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-lang-pt="">5 de 5 estrelas</span></div>
+<p class="testimonial-quote">
+
+<span data-lang-pt="">"A amostragem dirigida nos economizou 40% em custos de laboratório. Com PIX Muestreo só coletamos amostras onde a variabilidade exige."</span>
+</p>
+<div class="testimonial-crop">
+
+<span data-lang-pt="">Milho</span>
+</div>
+<div class="testimonial-location">Bolivia</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. PACKAGES -->
+<section class="packages" id="packages">
+<div class="container">
+<div class="services-header">
+<h2>
+
+<span data-lang-pt="">Pacotes</span>
+</h2>
+<div class="section-divider"></div>
+<p>
+
+<span data-lang-pt="">Planos projetados para cada etapa da sua operação agrícola</span>
+</p>
+</div>
+<div class="packages-grid">
+<!-- Basic -->
+<div class="package-card fade-in">
+<div class="package-name">Basic</div>
+<div class="package-subtitle">
+
+<span data-lang-pt="">Para produtores que iniciam em AP</span>
+</div>
+<ul class="package-features">
+<li>
+
+<span data-lang-pt="">Delimitação de lotes satelital</span>
+</li>
+<li>
+
+<span data-lang-pt="">Mapa de zonas de manejo (2-3 zonas)</span>
+</li>
+<li>
+
+<span data-lang-pt="">Amostragem dirigida por zona</span>
+</li>
+<li>
+
+<span data-lang-pt="">Relatório de fertilidade básico</span>
+</li>
+<li>
+
+<span data-lang-pt="">1 mapa de prescrição VRT</span>
+</li>
+</ul>
+<a class="package-cta" href="https://wa.me/5543999819554?text=Ol%C3%A1%20Pixadvisor%2C%20tenho%20interesse%20no%20pacote%20Basic." rel="noopener noreferrer" target="_blank">
+
+<span data-lang-pt="">Solicitar</span>
+</a>
+</div>
+<!-- Plus (Featured) -->
+<div class="package-card package-card--featured fade-in">
+<div class="package-badge">
+
+<span data-lang-pt="">Mais Popular</span>
+</div>
+<div class="package-name">Plus</div>
+<div class="package-subtitle">
+
+<span data-lang-pt="">Solução integral para otimizar</span>
+</div>
+<ul class="package-features">
+<li>
+
+<span data-lang-pt="">Tudo do plano Basic</span>
+</li>
+<li>
+
+<span data-lang-pt="">Zonas de manejo avançadas (4-5 zonas)</span>
+</li>
+<li>
+
+<span data-lang-pt="">Mapas de fertilidade interpolados</span>
+</li>
+<li>
+
+<span data-lang-pt="">Prescrição VRT múltipla (N, P, K, Cal)</span>
+</li>
+<li>
+
+<span data-lang-pt="">Monitoramento NDVI mensal</span>
+</li>
+<li>
+
+<span data-lang-pt="">Relatório técnico completo em PDF</span>
+</li>
+</ul>
+<a class="package-cta" href="https://wa.me/5543999819554?text=Ol%C3%A1%20Pixadvisor%2C%20tenho%20interesse%20no%20pacote%20Plus." rel="noopener noreferrer" target="_blank">
+
+<span data-lang-pt="">Solicitar</span>
+</a>
+</div>
+<!-- Premium -->
+<div class="package-card fade-in">
+<div class="package-name">Premium</div>
+<div class="package-subtitle">
+
+<span data-lang-pt="">Máximo controle e monitoramento contínuo</span>
+</div>
+<ul class="package-features">
+<li>
+
+<span data-lang-pt="">Tudo do plano Plus</span>
+</li>
+<li>
+
+<span data-lang-pt="">Análise multitemporal de produtividade</span>
+</li>
+<li>
+
+<span data-lang-pt="">Séries temporais NDVI/NDRE</span>
+</li>
+<li>
+
+<span data-lang-pt="">Alertas de estresse vegetal por IA</span>
+</li>
+<li>
+
+<span data-lang-pt="">Suporte agronômico personalizado</span>
+</li>
+<li>
+
+<span data-lang-pt="">Acesso a PIX Admin e PIX Muestreo</span>
+</li>
+</ul>
+<a class="package-cta" href="https://wa.me/5543999819554?text=Ol%C3%A1%20Pixadvisor%2C%20tenho%20interesse%20no%20pacote%20Premium." rel="noopener noreferrer" target="_blank">
+
+<span data-lang-pt="">Solicitar</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. TECHNOLOGY -->
+<section class="tech" id="technology">
+<div class="container">
+<div class="tech-header">
+<h2>
+
+<span data-lang-pt="">Nossa Tecnologia</span>
+</h2>
+<div class="section-divider"></div>
+<p>
+
+<span data-lang-pt="">Plataforma integrada projetada para a agricultura de precisão moderna</span>
+</p>
+</div>
+<div class="tech-grid">
+<!-- FieldPlanning -->
+<div class="tech-card fade-in">
+<div class="tech-card-img">
+<img alt="FieldPlanning - Planificación inteligente" decoding="async" height="250" loading="lazy" src="/img/fazenda-inteligente-tecnologia.webp" width="400"/>
+</div>
+<div class="tech-card-body">
+<h3>FieldPlanning</h3>
+<ul class="tech-card-features">
+<li>
+
+<span data-lang-pt="">Linhas de plantio com altimetria e declividade</span>
+</li>
+<li>
+
+<span data-lang-pt="">Linhas de terraço</span>
+</li>
+<li>
+
+<span data-lang-pt="">Linhas de pulverização</span>
+</li>
+<li>
+
+<span data-lang-pt="">Mapas analíticos para comparar cenários</span>
+</li>
+</ul>
+<a class="tech-card-link" href="/pt/servicios/field-planning.html">
+
+<span data-lang-pt="">Conhecer mais</span>
+                →
+              </a>
+</div>
+</div>
+<!-- FieldMetrics -->
+<div class="tech-card fade-in">
+<div class="tech-card-img">
+<img alt="FieldMetrics - Métricas de campo" decoding="async" height="250" loading="lazy" src="/img/servicio-02.webp" width="400"/>
+</div>
+<div class="tech-card-body">
+<h3>FieldMetrics</h3>
+<ul class="tech-card-features">
+<li>
+
+<span data-lang-pt="">Mapeamento de plantas daninhas com IA</span>
+</li>
+<li>
+
+<span data-lang-pt="">Regulador de crescimento em taxa variável</span>
+</li>
+<li>
+
+<span data-lang-pt="">Desfolhante e dessecante em taxa variável</span>
+</li>
+<li>
+
+<span data-lang-pt="">Ureia em taxa variável</span>
+</li>
+</ul>
+<a class="tech-card-link" href="/pt/servicios/field-metrics.html">
+
+<span data-lang-pt="">Conhecer mais</span>
+                →
+              </a>
+</div>
+</div>
+<!-- FieldControl -->
+<div class="tech-card fade-in">
+<div class="tech-card-img">
+<img alt="FieldControl - Control de campo" decoding="async" height="250" loading="lazy" src="/img/analisis-salud-vegetacion.webp" width="400"/>
+</div>
+<div class="tech-card-body">
+<h3>FieldControl</h3>
+<ul class="tech-card-features">
+<li>
+
+<span data-lang-pt="">Restituição de linhas</span>
+</li>
+<li>
+
+<span data-lang-pt="">Falhas de plantio</span>
+</li>
+<li>
+
+<span data-lang-pt="">Análise de paralelismo</span>
+</li>
+<li>
+
+<span data-lang-pt="">Contagem de plantas</span>
+</li>
+</ul>
+<a class="tech-card-link" href="/pt/servicios/field-control.html">
+
+<span data-lang-pt="">Conhecer mais</span>
+                →
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. GALLERY -->
+<section class="gallery" id="gallery">
+<div class="container">
+<div class="services-header">
+<h2>
+
+<span data-lang-pt="">Galeria</span>
+</h2>
+<div class="section-divider"></div>
+</div>
+<div class="gallery-filters">
+<button class="gallery-filter-btn active" data-filter="all">
+
+<span data-lang-pt="">Todos</span>
+</button>
+<button class="gallery-filter-btn" data-filter="mapas">
+
+<span data-lang-pt="">Mapas</span>
+</button>
+<button class="gallery-filter-btn" data-filter="campo">
+
+<span data-lang-pt="">Campo</span>
+</button>
+<button class="gallery-filter-btn" data-filter="prescripcion">
+
+<span data-lang-pt="">Prescrição</span>
+</button>
+</div>
+<div class="gallery-grid">
+<div class="gallery-item fade-in" data-category="mapas" role="button" tabindex="0">
+<img alt="Paisaje agrícola NDVI" decoding="async" height="300" loading="lazy" src="/img/paisaje-agricola-ndvi.webp" width="400"/>
+<div class="gallery-overlay">
+<p class="gallery-caption">
+
+<span data-lang-pt="">Mapa NDVI de paisagem agrícola</span>
+</p>
+</div>
+</div>
+<div class="gallery-item fade-in" data-category="mapas" role="button" tabindex="0">
+<img alt="Campo con índice NDVI" decoding="async" height="300" loading="lazy" src="/img/servicio-01.webp" width="400"/>
+<div class="gallery-overlay">
+<p class="gallery-caption">
+
+<span data-lang-pt="">Mapa agrícola com índice NDVI</span>
+</p>
+</div>
+</div>
+<div class="gallery-item fade-in" data-category="campo" role="button" tabindex="0">
+<img alt="Drone en agricultura de precisión" decoding="async" height="300" loading="lazy" src="/img/agricultura-precision-drone.webp" width="400"/>
+<div class="gallery-overlay">
+<p class="gallery-caption">
+
+<span data-lang-pt="">Tecnologia drone no campo</span>
+</p>
+</div>
+</div>
+<div class="gallery-item fade-in" data-category="prescripcion" role="button" tabindex="0">
+<img alt="Mapa de aplicación de cal" decoding="async" height="300" loading="lazy" src="/img/mapa-aplicacion-cal.webp" width="400"/>
+<div class="gallery-overlay">
+<p class="gallery-caption">
+
+<span data-lang-pt="">Prescrição VRT de calagem</span>
+</p>
+</div>
+</div>
+<div class="gallery-item fade-in" data-category="mapas" role="button" tabindex="0">
+<img alt="Mapeo de fertilidad del suelo" decoding="async" height="300" loading="lazy" src="/img/mapeamiento-fertilidad-suelo.webp" width="400"/>
+<div class="gallery-overlay">
+<p class="gallery-caption">
+
+<span data-lang-pt="">Mapeamento de fertilidade do solo</span>
+</p>
+</div>
+</div>
+<div class="gallery-item fade-in" data-category="campo" role="button" tabindex="0">
+<img alt="Tractor con mapas y datos" decoding="async" height="300" loading="lazy" src="/img/tractor-mapas-datos.webp" width="400"/>
+<div class="gallery-overlay">
+<p class="gallery-caption">
+
+<span data-lang-pt="">Tecnologia em maquinaria agrícola</span>
+</p>
+</div>
+</div>
+<div class="gallery-item fade-in" data-category="prescripcion" role="button" tabindex="0">
+<img alt="Mapa de costos agrícolas" decoding="async" height="300" loading="lazy" src="/img/mapa-costos-agricultura.webp" width="400"/>
+<div class="gallery-overlay">
+<p class="gallery-caption">
+
+<span data-lang-pt="">Análise de custos por zona</span>
+</p>
+</div>
+</div>
+<div class="gallery-item fade-in" data-category="mapas" role="button" tabindex="0">
+<img alt="Mapa de productividad de cebada" decoding="async" height="300" loading="lazy" src="/img/mapa-productividad-cebada.webp" width="400"/>
+<div class="gallery-overlay">
+<p class="gallery-caption">
+
+<span data-lang-pt="">Mapa de produtividade - Cevada</span>
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8.5 FAQ -->
+<section aria-labelledby="faq-heading" class="faq" id="faq">
+<div class="container">
+<div class="services-header">
+<h2 id="faq-heading">
+
+<span data-lang-pt="">Perguntas Frequentes</span>
+</h2>
+<div class="section-divider"></div>
+<p>
+
+<span data-lang-pt="">O que produtores e agrônomos mais nos perguntam</span>
+</p>
+</div>
+<div class="faq-list">
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">O que é agricultura de precisão?</span></summary>
+<p><span data-lang-pt="">É um sistema de manejo agrícola que usa dados satelitais, sensores, GPS e IA para decisões sítio-específicas. Resultado típico: 20-40% menos insumos e 10-25% mais produtividade.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Em quais cultivos trabalham?</span></summary>
+<p><span data-lang-pt="">11 cultivos: cana-de-açúcar, soja, milho, sorgo, girassol, chia, tomate, pimentão, batata, maracujá e abacate — com calibrações específicas por estádio fenológico.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Quais satélites utilizam?</span></summary>
+<p><span data-lang-pt="">Sentinel-2 (10m, 5 dias), Landsat 8/9 (30m, 16 dias) e Planet (3m, diário). Processamos no Google Earth Engine com 20+ índices espectrais.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Como funciona a prescrição variável VRT?</span></summary>
+<p><span data-lang-pt="">Geramos mapas em shapefile ou ISOBUS compatíveis com John Deere, Case, Massey, AGCO e Trimble. Cada zona recebe a dose ótima de N, P, K, calcário ou gesso conforme sua análise.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Qual a precisão GPS das amostragens?</span></summary>
+<p><span data-lang-pt="">O app PIX Muestreo faz a média de várias leituras de GPS por ponto e registra a precisão obtida; com um celular a céu aberto o habitual é em torno de 5 m. Cada ponto é validado contra a zona de manejo planejada antes de confirmar a coleta.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Posso usar meu próprio laboratório?</span></summary>
+<p><span data-lang-pt="">Sim. Aceitamos resultados de qualquer laboratório em CSV ou PDF. Também integramos diretamente com IBRA megalab e outros laboratórios brasileiros e bolivianos.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Quanto demora o primeiro relatório?</span></summary>
+<p><span data-lang-pt="">Diagnóstico satelital inicial: 48-72h. Relatório completo de fertilidade com prescrição VRT: 7-14 dias conforme tempos do laboratório.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">As biofábricas on-farm são rentáveis?</span></summary>
+<p><span data-lang-pt="">Sim. Produzir Trichoderma, Bacillus, Beauveria ou Metarhizium na fazenda custa 5-10× menos que comprar, com qualidade equivalente sob nossos protocolos. Payback típico: 1 safra para fazendas &gt;500 ha.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Trabalham com drones?</span></summary>
+<p><span data-lang-pt="">Sim — detecção de plantas daninhas com IA, contagem de plantas, restituição de linhas em cana e mapeamento altimétrico ALOS/SRTM. Compatível com DJI Mavic, Phantom, Matrice e P4 Multispectral.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Qual a área mínima para contratar?</span></summary>
+<p><span data-lang-pt="">Não há mínimo técnico, mas o ROI típico se materializa a partir de 50 ha. Para áreas menores recomendamos começar com um diagnóstico satelital sem compromisso.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Meus dados estão seguros?</span></summary>
+<p><span data-lang-pt="">Sim. Criptografia HTTPS (TLS 1.3), CSP, autenticação 2FA, mínimo privilégio. Cumprimos LGPD (Brasil) e leis de proteção de dados. Seus dados georreferenciados são seus — os usamos apenas para prestar o serviço contratado.</span></p>
+</details>
+<details class="faq-item fade-in">
+<summary><span data-lang-pt="">Aceitam pagamentos em BRL/BOB/USD?</span></summary>
+<p><span data-lang-pt="">Sim — transferência bancária (BOB, BRL, USD) e cartão de crédito. Faturamento conforme leis fiscais bolivianas e brasileiras.</span></p>
+</details>
+</div>
+</div>
+</section>
+<!-- 8.7 ROI CALCULATOR -->
+<section aria-labelledby="roi-heading" class="roi-calc" id="roi">
+<div class="container">
+<div class="services-header">
+<h2 id="roi-heading">
+
+<span data-lang-pt="">Calculadora de ROI</span>
+</h2>
+<div class="section-divider"></div>
+<p>
+
+<span data-lang-pt="">Estime quanto você pode economizar com prescrição variável VRT na sua operação</span>
+</p>
+</div>
+<div class="roi-grid">
+<div class="roi-form fade-in">
+<div class="form-group">
+<label for="roi-ha"><span data-lang-pt="">Hectares</span></label>
+<input id="roi-ha" inputmode="numeric" max="100000" min="1" type="number" value="500"/>
+</div>
+<div class="form-group">
+<label for="roi-cost"><span data-lang-pt="">Custo de insumos por ha (USD)</span></label>
+<input id="roi-cost" inputmode="numeric" max="10000" min="0" type="number" value="450"/>
+</div>
+<div class="form-group">
+<label for="roi-yield"><span data-lang-pt="">Rendimento atual (t/ha)</span></label>
+<input id="roi-yield" inputmode="decimal" max="200" min="0" step="0.1" type="number" value="3.5"/>
+</div>
+<div class="form-group">
+<label for="roi-price"><span data-lang-pt="">Preço cultivo (USD/t)</span></label>
+<input id="roi-price" inputmode="numeric" max="10000" min="0" type="number" value="380"/>
+</div>
+<div class="form-group">
+<label for="roi-psave"><span data-lang-pt="">Economia de insumos esperada (%)</span></label>
+<input id="roi-psave" inputmode="decimal" max="60" min="0" step="1" type="number" value="25"/>
+</div>
+<div class="form-group">
+<label for="roi-pyield"><span data-lang-pt="">Aumento de produtividade esperado (%)</span></label>
+<input id="roi-pyield" inputmode="decimal" max="40" min="0" step="1" type="number" value="12"/>
+</div>
+<p class="roi-disclaimer">
+
+<span data-lang-pt="">Simulação, não uma garantia: ajuste as duas porcentagens à sua realidade. É benefício bruto, sem descontar o custo do serviço; o resultado varia conforme cultivo, clima e implementação.</span>
+</p>
+</div>
+<div aria-atomic="true" aria-live="polite" class="roi-results fade-in">
+<div class="roi-card">
+<span class="roi-label"><span data-lang-pt="">Economia em insumos / ano</span></span>
+<strong class="roi-value" id="roi-savings">$56.250</strong>
+</div>
+<div class="roi-card">
+<span class="roi-label"><span data-lang-pt="">Receita adicional / ano</span></span>
+<strong class="roi-value" id="roi-extra">$79.800</strong>
+</div>
+<div class="roi-card roi-card--highlight">
+<span class="roi-label"><span data-lang-pt="">Benefício bruto estimado / ano</span></span>
+<strong class="roi-value" id="roi-total">$136.050</strong>
+</div>
+<a class="hero-btn-primary" data-event="roi_request" href="https://wa.me/5543999819554?text=Ol%C3%A1%20Pixadvisor%2C%20quero%20uma%20cota%C3%A7%C3%A3o%20com%20base%20no%20meu%20c%C3%A1lculo%20de%20ROI." rel="noopener noreferrer" target="_blank">
+
+<span data-lang-pt="">Solicitar cotação</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. APPS SECTION -->
+<section class="apps-section" id="apps">
+<div class="container">
+<div class="services-header">
+<h2>
+
+<span data-lang-pt="">Nossas Aplicações</span>
+</h2>
+<div class="section-divider"></div>
+<p>
+
+<span data-lang-pt="">Ferramentas digitais projetadas para o trabalho de campo e a gestão agronômica</span>
+</p>
+</div>
+<div class="apps-grid">
+<!-- PIX Admin -->
+<div class="app-card app-card--admin fade-in">
+<div class="app-card-icon">
+<svg fill="none" height="48" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="48" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="9" x2="9" y1="21" y2="9"></line></svg>
+</div>
+<h3>PIX Admin</h3>
+<p>
+
+<span data-lang-pt="">Painel de controle para gestão de projetos agrícolas, geração de relatórios PDF, visualização de mapas e administração de dados agronômicos.</span>
+</p>
+<div class="app-card-tags">
+<span class="app-card-tag">Dashboard</span>
+<span class="app-card-tag">PDF Reports</span>
+<span class="app-card-tag">GIS Maps</span>
+<span class="app-card-tag">PWA</span>
+</div>
+<span class="app-card-note">
+
+<span data-lang-pt="">Acesso interno</span>
+</span>
+</div>
+<!-- PIX Muestreo -->
+<div class="app-card app-card--muestreo fade-in">
+<div class="app-card-icon">
+<svg fill="none" height="48" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="48" xmlns="http://www.w3.org/2000/svg"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+</div>
+<h3>PIX Muestreo</h3>
+<p>
+
+<span data-lang-pt="">Aplicação de campo para coleta georreferenciada de amostras de solo. Navegação GPS a pontos de amostragem, registro fotográfico e sincronização offline.</span>
+</p>
+<div class="app-card-tags">
+<span class="app-card-tag">GPS</span>
+<span class="app-card-tag">Offline</span>
+<span class="app-card-tag">
+
+<span data-lang-pt="">Amostragem</span>
+</span>
+<span class="app-card-tag">PWA</span>
+</div>
+<span class="app-card-note">
+
+<span data-lang-pt="">Acesso interno</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. CTA FINAL -->
+<section class="cta-final">
+<div class="container">
+<p class="cta-motto">
+
+<span data-lang-pt="">"Medir para compreender, controlar para melhorar"</span>
+</p>
+<p class="cta-subtext">
+
+<span data-lang-pt="">Comece a transformar sua operação agrícola com tecnologia de precisão</span>
+</p>
+<div class="cta-buttons">
+<a class="hero-btn-primary" href="https://wa.me/5543999819554?text=Ol%C3%A1%20Pixadvisor%2C%20quero%20agendar%20uma%20demo." rel="noopener noreferrer" target="_blank">
+
+<span data-lang-pt="">Solicitar Demo</span>
+</a>
+<a class="hero-btn-secondary" href="#contact">
+
+<span data-lang-pt="">Contatar</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 11. CONTACT -->
+<section class="contact" id="contact">
+<div class="container">
+<div class="services-header">
+<h2>
+
+<span data-lang-pt="">Contato</span>
+</h2>
+<div class="section-divider"></div>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<!-- WhatsApp -->
+<div class="contact-card fade-in">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+<div>
+<strong>WhatsApp</strong>
+<p><a href="https://wa.me/59172149171" rel="noopener noreferrer" target="_blank">Bolivia: +591 72149171</a></p>
+<p><a href="https://wa.me/5543999819554" rel="noopener noreferrer" target="_blank">Brasil: +55 43 99981-9554</a></p>
+</div>
+</div>
+<!-- Email -->
+<div class="contact-card fade-in">
+<svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+<div>
+<strong>Email</strong>
+<p><a href="mailto:contacto@pixadvisor.network">contacto@pixadvisor.network</a></p>
+</div>
+</div>
+<!-- Location -->
+<div class="contact-card fade-in">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<div>
+<strong>
+
+<span data-lang-pt="">Localização</span>
+</strong>
+<p>Santa Cruz, Bolivia | Brasil</p>
+</div>
+</div>
+</div>
+<form class="contact-form" id="contactForm" novalidate="">
+<div class="form-group">
+<label for="name">
+
+<span data-lang-pt="">Nome</span>
+</label>
+<input id="name" name="name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="email">Email</label>
+<input id="email" name="email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="phone">
+
+<span data-lang-pt="">Telefone</span>
+</label>
+<input id="phone" name="phone" type="tel"/>
+</div>
+<div class="form-group">
+<label for="message">
+
+<span data-lang-pt="">Mensagem</span>
+</label>
+<textarea id="message" name="message" required="" rows="4"></textarea>
+</div>
+<button class="form-submit" type="submit">
+
+<span data-lang-pt="">Enviar por WhatsApp</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<!-- Brand -->
+<div class="footer-col-brand">
+<div class="footer-brand">
+<img alt="Pixadvisor — Agricultura de Precisión" decoding="async" height="72" loading="lazy" src="/img/logo.webp" width="200"/>
+</div>
+<p class="footer-tagline">
+
+<span data-lang-pt="">Agricultura de Precisão</span>
+</p>
+<div class="footer-social">
+<a aria-label="Facebook" href="https://www.facebook.com/pixadvisor.ap" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="20" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+</a>
+<a aria-label="Instagram" href="https://www.instagram.com/_pixadvisor/" rel="noopener noreferrer" target="_blank">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+</div>
+</div>
+<!-- Services Links -->
+<div class="footer-links">
+<h4>
+
+<span data-lang-pt="">Serviços</span>
+</h4>
+<a href="/pt/servicios/geoland-advisor.html">GeoLand Advisor</a>
+<a href="/pt/servicios/smartsoil-advisor.html">SmartSoil Advisor</a>
+<a href="/pt/servicios/nutribank-advisor.html">NutriBank Advisor</a>
+<a href="/pt/servicios/bioindex-advisor.html">BioIndex Advisor</a>
+<a href="/pt/servicios/onfarm-biofabricas.html">OnFarm Biofábricas</a>
+</div>
+<!-- Platform Links -->
+<div class="footer-links">
+<h4>
+
+<span data-lang-pt="">Plataforma</span>
+</h4>
+<span>PIX Admin</span>
+<span>PIX Muestreo</span>
+<a href="/pt/servicios/field-planning.html">FieldPlanning</a>
+<a href="/pt/servicios/field-metrics.html">FieldMetrics</a>
+<a href="/pt/servicios/field-control.html">FieldControl</a>
+</div>
+<!-- Contact -->
+<div class="footer-links">
+<h4>
+
+<span data-lang-pt="">Contato</span>
+</h4>
+<a href="https://wa.me/59172149171" rel="noopener noreferrer" target="_blank">+591 72149171 (Bolivia)</a>
+<a href="https://wa.me/5543999819554" rel="noopener noreferrer" target="_blank">+55 43 99981-9554 (Brasil)</a>
+<a href="mailto:contacto@pixadvisor.network">contacto@pixadvisor.network</a>
+<a href="#contact">Santa Cruz, Bolivia</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Pixadvisor.
+          
+<span data-lang-pt="">Todos os direitos reservados.</span>
+</p>
+<div class="footer-legal">
+<a href="/privacidad.html"><span data-lang-pt="">Privacidade</span></a>
+<a href="/terminos.html"><span data-lang-pt="">Termos</span></a>
+<a data-cookie-reopen="" href="#"><span data-lang-pt="">Cookies</span></a>
+<a href="/sitemap.xml">Sitemap</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Cookie Consent Banner (LGPD/GDPR compliant) -->
+<div aria-describedby="cookie-desc" aria-labelledby="cookie-title" class="cookie-banner" hidden="" id="cookieBanner" role="dialog">
+<div class="cookie-content">
+<h3 id="cookie-title">
+
+<span data-lang-pt="">Sua privacidade importa</span>
+</h3>
+<p id="cookie-desc">
+
+<span data-lang-pt="">Usamos cookies essenciais para o funcionamento do site e, com seu consentimento, cookies de analítica para melhorar a experiência. Cumprimos a LGPD (Brasil) e normas de proteção de dados.</span>
+<a href="/privacidad.html"><span data-lang-pt="">Ver política</span></a>
+</p>
+<div class="cookie-actions">
+<button class="cookie-btn cookie-btn--reject" data-cookie="reject" type="button">
+<span data-lang-pt="">Rejeitar</span>
+</button>
+<button class="cookie-btn cookie-btn--customize" data-cookie="customize" type="button">
+<span data-lang-pt="">Personalizar</span>
+</button>
+<button class="cookie-btn cookie-btn--accept" data-cookie="accept" type="button">
+<span data-lang-pt="">Aceitar todas</span>
+</button>
+</div>
+<div class="cookie-customize" hidden="" id="cookieCustomize">
+<label class="cookie-toggle">
+<input checked="" disabled="" type="checkbox"/>
+<span><span data-lang-pt="">Essenciais</span> <em>(<span data-lang-pt="">sempre ativas</span>)</em></span>
+</label>
+<label class="cookie-toggle">
+<input checked="" id="cookieAnalytics" type="checkbox"/>
+<span><span data-lang-pt="">Analítica</span> <em>(GA4, Clarity)</em></span>
+</label>
+<label class="cookie-toggle">
+<input id="cookieMarketing" type="checkbox"/>
+<span><span data-lang-pt="">Marketing</span></span>
+</label>
+<button class="cookie-btn cookie-btn--accept" data-cookie="save" type="button">
+<span data-lang-pt="">Salvar preferências</span>
+</button>
+</div>
+</div>
+</div>
+<!-- WhatsApp Float -->
+<a aria-label="WhatsApp" class="whatsapp-float" href="https://wa.me/5543999819554" rel="noopener noreferrer" target="_blank">
+<svg fill="#fff" height="28" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path></svg>
+</a>
+<!-- Lightbox -->
+<div aria-label="Galería — imagen ampliada" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
+<button aria-label="Cerrar / Fechar" class="lightbox-close">×</button>
+<img alt="" class="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="/>
+<p class="lightbox-caption"></p>
+</div>
+<script>
+    // ===== LANGUAGE SWITCHER =====
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        var on = btn.dataset.lang === lang;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      // Título y descripción de la pestaña acompañan el idioma
+      if (lang === 'pt') {
+        document.title = 'Pixadvisor — Agricultura de Precisão com IA própria | Bolívia e Brasil';
+      } else {
+        document.title = 'Pixadvisor — Agricultura de Precisión con IA propia | Bolivia y Brasil';
+      }
+      localStorage.setItem('pixadvisor-lang', lang);
+      if (typeof window.calcROI === 'function') window.calcROI();
+    }
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var lang = btn.dataset.lang;
+        try { localStorage.setItem('pixadvisor-lang', lang); } catch (e) {}
+        location.href = (lang === 'pt' ? '/pt/' : '/') + location.hash;
+      });
+    });
+    var savedLang = localStorage.getItem('pixadvisor-lang');
+    setLanguage('pt');
+
+    // ===== INTERSECTION OBSERVER =====
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+
+    // ===== SCROLL NAV =====
+    var navEl = document.querySelector('.nav');
+    var navScrolled = false, navTicking = false;
+    window.addEventListener('scroll', function() {
+      if (navTicking) return;
+      navTicking = true;
+      requestAnimationFrame(function() {
+        var shouldScroll = window.scrollY > 50;
+        if (shouldScroll !== navScrolled) {
+          navScrolled = shouldScroll;
+          navEl.classList.toggle('scrolled', shouldScroll);
+        }
+        navTicking = false;
+      });
+    }, { passive: true });
+
+    // ===== HAMBURGER =====
+    var hamburger = document.querySelector('.hamburger');
+    var mobileNav = document.getElementById('mobileNav');
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    hamburger.addEventListener('click', function() {
+      var isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-container') && !e.target.closest('.mobile-nav')
+          && mobileNav.classList.contains('open')) {
+        closeMobileNav();
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+        closeMobileNav();
+        hamburger.focus();
+      }
+    });
+
+    // ===== SMOOTH SCROLL =====
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('a[href^="#"]:not([href="#"]):not(.skip-link)').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        var target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth' });
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        history.pushState(null, '', a.getAttribute('href'));
+        closeMobileNav();
+      });
+    });
+
+    // ===== GALLERY FILTER =====
+    document.querySelectorAll('.gallery-filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.gallery-filter-btn').forEach(function(b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        var cat = btn.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach(function(item) {
+          item.style.display = (cat === 'all' || item.dataset.category === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // ===== LIGHTBOX (modal accesible con trampa de foco) =====
+    var lightbox = document.getElementById('lightbox');
+    var lightboxTrigger = null;
+    function trapFocus(e) {
+      if (e.key !== 'Tab') return;
+      var focusables = lightbox.querySelectorAll('button, [href], img[tabindex]');
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.removeEventListener('keydown', trapFocus);
+      if (lightboxTrigger) lightboxTrigger.focus();
+    }
+    document.querySelectorAll('.gallery-item').forEach(function(item) {
+      function openItem() {
+        var img = item.querySelector('img');
+        var caption = item.querySelector('.gallery-caption');
+        lightbox.querySelector('.lightbox-img').src = img.src;
+        lightbox.querySelector('.lightbox-img').alt = img.alt || '';
+        lightbox.querySelector('.lightbox-caption').textContent = caption ? caption.textContent : '';
+        lightbox.classList.add('open');
+        lightboxTrigger = item;
+        document.addEventListener('keydown', trapFocus);
+        lightbox.querySelector('.lightbox-close').focus();
+      }
+      item.addEventListener('click', openItem);
+      item.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openItem(); }
+      });
+    });
+    lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
+    // ===== CONTACT FORM → WHATSAPP =====
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+      var message = document.getElementById('message').value.trim();
+      // Clear previous errors
+      document.querySelectorAll('.form-error').forEach(function(el) { el.remove(); });
+      ['name','email','message'].forEach(function(id) {
+        var f = document.getElementById(id);
+        f.removeAttribute('aria-invalid');
+        f.removeAttribute('aria-describedby');
+      });
+      var showError = function(id, msg) {
+        var el = document.getElementById(id);
+        var err = document.createElement('div');
+        err.className = 'form-error';
+        err.id = id + '-error';
+        err.setAttribute('role', 'alert');
+        err.textContent = msg;
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', err.id);
+        el.parentElement.appendChild(err);
+      };
+      var valid = true;
+      var reqMsg = document.documentElement.lang === 'pt' ? 'Campo obrigatório' : 'Campo requerido';
+      if (!name) { showError('name', reqMsg); valid = false; }
+      if (!email) { showError('email', reqMsg); valid = false; }
+      if (!message) { showError('message', reqMsg); valid = false; }
+      if (!valid) { document.querySelector('[aria-invalid="true"]').focus(); return; }
+      var lang = document.documentElement.lang;
+      var whatsappMessage = lang === 'pt'
+        ? 'Olá Pixadvisor, sou ' + name + '.\nE-mail: ' + email + '\nTelefone: ' + phone + '\nMensagem: ' + message
+        : 'Hola Pixadvisor, soy ' + name + '.\nCorreo: ' + email + '\nTeléfono: ' + phone + '\nMensaje: ' + message;
+      window.open('https://wa.me/5543999819554?text=' + encodeURIComponent(whatsappMessage), '_blank');
+      document.getElementById('contactForm').reset();
+    });
+
+    // ===== ROI CALCULATOR =====
+    function clampInput(el) {
+      var v = parseFloat(el.value) || 0;
+      var mn = parseFloat(el.min), mx = parseFloat(el.max);
+      if (!isNaN(mn)) v = Math.max(mn, v);
+      if (!isNaN(mx)) v = Math.min(mx, v);
+      return v;
+    }
+    function calcROI() {
+      var ha = clampInput(document.getElementById('roi-ha'));
+      var cost = clampInput(document.getElementById('roi-cost'));
+      var yld = clampInput(document.getElementById('roi-yield'));
+      var price = clampInput(document.getElementById('roi-price'));
+      var savings = ha * cost * clampInput(document.getElementById('roi-psave')) / 100;
+      var extraYield = ha * yld * price * clampInput(document.getElementById('roi-pyield')) / 100;
+      var total = savings + extraYield;
+      var locale = document.documentElement.lang === 'pt' ? 'pt-BR' : 'es-BO';
+      var fmt = function(v) { return '$' + Math.round(v).toLocaleString(locale); };
+      document.getElementById('roi-savings').textContent = fmt(savings);
+      document.getElementById('roi-extra').textContent = fmt(extraYield);
+      document.getElementById('roi-total').textContent = fmt(total);
+    }
+    ['roi-ha','roi-cost','roi-yield','roi-price','roi-psave','roi-pyield'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', calcROI);
+    });
+    calcROI();
+    window.calcROI = calcROI; // permitir reformateo al cambiar idioma
+
+    // ===== COOKIE BANNER (LGPD/GDPR Consent Mode v2) =====
+    (function() {
+      var banner = document.getElementById('cookieBanner');
+      var customize = document.getElementById('cookieCustomize');
+      var STORAGE_KEY = 'pixadvisor-cookie-consent';
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) {}
+      function applyConsent(consent) {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'analytics_storage': consent.analytics ? 'granted' : 'denied',
+            'ad_storage': consent.marketing ? 'granted' : 'denied',
+            'ad_user_data': consent.marketing ? 'granted' : 'denied',
+            'ad_personalization': consent.marketing ? 'granted' : 'denied'
+          });
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+        banner.hidden = true;
+      }
+      if (!saved) {
+        banner.hidden = false;
+      } else {
+        applyConsent(saved);
+      }
+      banner.addEventListener('click', function(e) {
+        var act = e.target.closest('[data-cookie]');
+        if (!act) return;
+        var action = act.dataset.cookie;
+        if (action === 'accept') applyConsent({ analytics: true, marketing: true, ts: Date.now() });
+        else if (action === 'reject') applyConsent({ analytics: false, marketing: false, ts: Date.now() });
+        else if (action === 'customize') customize.hidden = !customize.hidden;
+        else if (action === 'save') {
+          applyConsent({
+            analytics: document.getElementById('cookieAnalytics').checked,
+            marketing: document.getElementById('cookieMarketing').checked,
+            ts: Date.now()
+          });
+        }
+      });
+      // Allow re-opening from footer
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('[data-cookie-reopen]')) {
+          e.preventDefault();
+          banner.hidden = false;
+          customize.hidden = false;
+        }
+      });
+    })();
+
+    // ===== SERVICE WORKER REGISTRATION =====
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').catch(function(err) {
+          console.warn('SW registration failed:', err);
+        });
+      });
+    }
+
+    // ===== ANALYTICS EVENT TRACKING =====
+    document.querySelectorAll('a[href*="wa.me"], [data-event]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var name = el.dataset.event || 'whatsapp_click';
+        if (typeof gtag === 'function') {
+          gtag('event', name, {
+            event_category: 'engagement',
+            event_label: el.href || el.textContent.trim().slice(0, 60)
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

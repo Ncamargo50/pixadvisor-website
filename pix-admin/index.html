@@ -273,7 +273,7 @@
         <div class="grid-2" style="margin-top:20px">
           <div class="card">
             <div class="card-title">Inicio Rápido</div>
-            <div class="card-subtitle">Cargá datos de análisis para generar reportes</div>
+            <div class="card-subtitle">Carga datos de análisis para generar reportes</div>
             <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
               <button class="btn btn-primary btn-block" onclick="admin.showView('soil')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
@@ -301,7 +301,7 @@
       <div id="view-soil" class="view">
         <div class="card">
           <div class="card-header">
-            <div><div class="card-title">Datos del Análisis de Suelo</div><div class="card-subtitle">Ingresá los resultados del laboratorio</div></div>
+            <div><div class="card-title">Datos del Análisis de Suelo</div><div class="card-subtitle">Ingresa los resultados del laboratorio</div></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-sm btn-primary" onclick="admin.importLabFile()" title="Importar CSV/Excel de laboratorio (IBRA, etc.)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
@@ -425,7 +425,7 @@
           <div class="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
             <h3>Sin datos para el reporte</h3>
-            <p>Ingresá datos de análisis de suelo y/o foliar primero</p>
+            <p>Ingresa datos de análisis de suelo y/o foliar primero</p>
             <button class="btn btn-primary" onclick="admin.showView('soil')" style="margin-top:16px">Cargar Análisis</button>
           </div>
         </div>
@@ -760,7 +760,7 @@
         <!-- Cloud Fields Selector -->
         <div class="card" id="cloudFieldsCard" style="margin-bottom:16px;display:none">
           <div class="card-header">
-            <div><div class="card-title">Campos Sincronizados desde Cloud</div><div class="card-subtitle">Seleccioná un lote para cargar muestras y vincular lab</div></div>
+            <div><div class="card-title">Campos Sincronizados desde Cloud</div><div class="card-subtitle">Selecciona un lote para cargar muestras y vincular lab</div></div>
           </div>
           <div id="cloudFieldsList"></div>
         </div>
@@ -856,7 +856,7 @@
           <div class="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
             <h3>Sin datos de interpretación</h3>
-            <p>Primero ingresá datos en "Análisis de Suelo → Entrada de Datos" e interpretá</p>
+            <p>Primero ingresa datos en "Análisis de Suelo → Entrada de Datos" e interpreta</p>
             <button class="btn btn-primary" onclick="admin.showView('soil')" style="margin-top:16px">Ir a Entrada de Datos</button>
           </div>
         </div>
@@ -875,7 +875,7 @@
           <div class="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
             <h3>Sin datos de relaciones</h3>
-            <p>Primero interpretá un análisis de suelo</p>
+            <p>Primero interpreta un análisis de suelo</p>
             <button class="btn btn-primary" onclick="admin.showView('soil')" style="margin-top:16px">Ir a Análisis de Suelo</button>
           </div>
         </div>
@@ -894,7 +894,7 @@
           <div class="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <h3>Sin datos de correcciones</h3>
-            <p>Primero interpretá un análisis de suelo</p>
+            <p>Primero interpreta un análisis de suelo</p>
             <button class="btn btn-primary" onclick="admin.showView('soil')" style="margin-top:16px">Ir a Análisis de Suelo</button>
           </div>
         </div>
@@ -913,7 +913,7 @@
           <div class="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
             <h3>Sin datos DRIS</h3>
-            <p>Primero ingresá datos en "Análisis Foliar → Entrada de Datos" e interpretá</p>
+            <p>Primero ingresa datos en "Análisis Foliar → Entrada de Datos" e interpreta</p>
             <button class="btn btn-primary" onclick="admin.showView('leaf')" style="margin-top:16px">Ir a Análisis Foliar</button>
           </div>
         </div>
@@ -1095,7 +1095,7 @@
             <div class="panel-section">
               <div class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Estabilidad Temporal</div>
               <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">
-                Mínimo 3 campañas para análisis de estabilidad. Cargá rasters de índices de vegetación por campaña.
+                Mínimo 3 campañas para análisis de estabilidad. Carga rasters de índices de vegetación por campaña.
               </div>
               <div class="campaign-timeline" id="mzCampaigns">
                 <div class="campaign-item">
@@ -1142,7 +1142,7 @@
             <div class="panel-section">
               <div class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 18L13.5 5 8.5 14 2 8"/></svg> Planialtimetría y Flujo de Agua</div>
               <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">
-                Cargá un MDE (Modelo Digital de Elevación) para calcular TWI y líneas de flujo.
+                Carga un MDE (Modelo Digital de Elevación) para calcular TWI y líneas de flujo.
               </div>
               <div style="display:flex;gap:6px;margin-bottom:10px">
                 <button class="btn btn-sm btn-outline" onclick="admin.importDEM()">Importar MDE</button>
@@ -1448,7 +1448,7 @@
               <canvas id="krigingPreviewChart" width="500" height="300"></canvas>
             </div>
             <div id="krigingModelInfo" style="margin-top:12px;font-size:12px;color:var(--text-muted)">
-              Seleccioná un nutriente y hacé click en "Auto-Ajustar" para ver el variograma empírico y el modelo ajustado.
+              Selecciona un nutriente y haz click en "Auto-Ajustar" para ver el variograma empírico y el modelo ajustado.
             </div>
           </div>
         </div>
@@ -1460,7 +1460,7 @@
           <div class="pro-banner-icon">📉</div>
           <div class="pro-banner-text">
             <h4>Análisis de Variograma</h4>
-            <p>Variograma empírico con ajuste automático de los 6 modelos — Seleccioná el mejor para tus datos</p>
+            <p>Variograma empírico con ajuste automático de los 6 modelos — Selecciona el mejor para tus datos</p>
           </div>
         </div>
         <div class="engine-card">
@@ -1496,7 +1496,7 @@
           <div class="pro-banner-icon">✅</div>
           <div class="pro-banner-text">
             <h4>Validación Cruzada (Leave-One-Out)</h4>
-            <p>Compará IDW vs Kriging con diferentes modelos — Medí la precisión real de la interpolación</p>
+            <p>Compará IDW vs Kriging con diferentes modelos — Mide la precisión real de la interpolación</p>
           </div>
         </div>
         <div class="engine-card">
@@ -1690,7 +1690,7 @@
             <div class="empty-state">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
               <h3>Sin clientes registrados</h3>
-              <p>Agregá clientes para asociar análisis y reportes</p>
+              <p>Agrega clientes para asociar análisis y reportes</p>
             </div>
           </div>
         </div>
@@ -1804,7 +1804,7 @@ async function _initAuthScreen() {
   _pixFirstRun = !hasUser;
   if (_pixFirstRun) {
     document.getElementById('loginTitle').textContent = 'Configurar administrador';
-    document.getElementById('loginSubtitle').textContent = 'Primer acceso: creá el usuario y una contraseña segura (mín. 8 caracteres).';
+    document.getElementById('loginSubtitle').textContent = 'Primer acceso: crea el usuario y una contraseña segura (mín. 8 caracteres).';
     document.getElementById('loginPass2Field').style.display = '';
     document.getElementById('loginPass2').setAttribute('required', 'true');
     document.getElementById('loginBtn').textContent = 'Crear administrador';

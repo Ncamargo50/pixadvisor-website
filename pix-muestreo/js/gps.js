@@ -413,8 +413,10 @@ class GPSNavigator {
             }
             const stdDev = Math.sqrt(sumSqDist / filtered.length);
 
-            // Precisión estimada: mejor entre el desvío y la mejor accuracy reportada
-            const estimatedAccuracy = Math.min(stdDev, bestAcc);
+            // Precisión estimada: la PEOR entre el desvío y la mejor accuracy reportada.
+            // El desvío solo mide repetibilidad: varias lecturas quietas pueden coincidir
+            // en 0,3 m y estar todas corridas 5 m. Con Math.min se informaba esa cifra.
+            const estimatedAccuracy = Math.max(stdDev, bestAcc);
             const avgReportedAcc = filtered.reduce((s, r) => s + r.accuracy, 0) / filtered.length;
 
             resolve({
@@ -490,7 +492,7 @@ class GPSNavigator {
     if (this.accuracy <= 5) return `✅ Buena (${this.accuracy.toFixed(1)}m)`;
     if (this.accuracy <= 10) return `⚠️ Aceptable (${this.accuracy.toFixed(1)}m)`;
     if (this.accuracy <= 20) return `⚠️ Baja (${this.accuracy.toFixed(1)}m)`;
-    return `❌ Mala (${this.accuracy.toFixed(0)}m) - esperá mejor señal`;
+    return `❌ Mala (${this.accuracy.toFixed(0)}m) - espera mejor señal`;
   }
 
   // Indicador de calidad GPS (0-100)

@@ -358,7 +358,7 @@ class PixApp {
             <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
           </svg>
           <h3>Sin proyectos</h3>
-          <p>Importá mapas desde Google Drive o creá un proyecto manual</p>
+          <p>Importa mapas desde Google Drive o crea un proyecto manual</p>
           <button class="action-btn primary" onclick="app.showImportModal()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
             Importar desde Drive
@@ -808,7 +808,7 @@ class PixApp {
         if (gnss.available && gnss.usedSats > 0) {
           statusText.textContent = `Calentando | ${gnss.satText} | ${gnss.constellationText}`;
         } else {
-          statusText.textContent = 'GPS calentando, esperá mejor señal...';
+          statusText.textContent = 'GPS calentando, espera mejor señal...';
         }
       }
     }
@@ -874,7 +874,7 @@ class PixApp {
   // ===== OFFLINE TILE DOWNLOAD =====
   async downloadTilesOffline() {
     if (!pixMap.map) {
-      this.toast('Abrí el mapa primero', 'warning');
+      this.toast('Abre el mapa primero', 'warning');
       return;
     }
 
@@ -965,7 +965,7 @@ class PixApp {
   async openCollectForm() {
     try {
     if (!this.currentPoint) {
-      this.toast('Seleccioná un punto en el mapa', 'warning');
+      this.toast('Selecciona un punto en el mapa', 'warning');
       return;
     }
 
@@ -1174,12 +1174,12 @@ class PixApp {
     // Validations only for principal points (subs inherit from principal)
     if (!isSubmuestra) {
       if (!sampleType || sampleType === '' || sampleType === 'none') {
-        this.toast('Seleccioná el tipo de análisis', 'warning');
+        this.toast('Selecciona el tipo de análisis', 'warning');
         if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Guardar Muestra'; }
         return;
       }
       if (!collector || collector.trim() === '') {
-        this.toast('Ingresá el nombre del colector', 'warning');
+        this.toast('Ingresa el nombre del colector', 'warning');
         if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Guardar Muestra'; }
         document.getElementById('collectorField').focus();
         return;
@@ -1278,7 +1278,7 @@ class PixApp {
 
     // 1.2 FIX: Validate coordinates before save
     if (!isFinite(gpsLat) || !isFinite(gpsLng) || Math.abs(gpsLat) > 90 || Math.abs(gpsLng) > 180) {
-      this.toast('Coordenadas GPS inválidas. Esperá señal estable.', 'error');
+      this.toast('Coordenadas GPS inválidas. Espera señal estable.', 'error');
       if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Guardar Muestra'; }
       return;
     }
@@ -1408,7 +1408,7 @@ class PixApp {
         document.getElementById('importFileList').innerHTML = `
           <div class="empty-state" style="padding:24px">
             <p>No hay archivos en la carpeta "PIX Muestreo" de Drive.<br>
-            Subí archivos GeoJSON, KML o CSV con tus mapas y puntos.</p>
+            Sube archivos GeoJSON, KML o CSV con tus mapas y puntos.</p>
           </div>`;
         return;
       }
@@ -1928,7 +1928,7 @@ class PixApp {
       const zoneKeys = Object.keys(zones);
       // Warning: all points in zone 1 (likely failed detection)
       if (zoneKeys.length === 1 && zoneKeys[0] == 1 && points.length > 3) {
-        zoneWarnings.push(`${field.name}: todos los ${points.length} puntos en Zona 1 — verificá nomenclatura`);
+        zoneWarnings.push(`${field.name}: todos los ${points.length} puntos en Zona 1 — verifica nomenclatura`);
       }
       // Warning: zone without principal
       for (const [z, counts] of Object.entries(zones)) {
@@ -2413,7 +2413,7 @@ class PixApp {
   // ===== FIELD REPORT — FICHA DE ENVIO IBRA =====
   async generateFieldReport() {
     if (!this.currentField && !this.currentProject) {
-      this.toast('Abrí un proyecto primero', 'warning');
+      this.toast('Abre un proyecto primero', 'warning');
       return;
     }
 
@@ -3153,14 +3153,14 @@ ${detailHTML}
             this.addSyncLog(`⚠ Auto-sync: ${result.conflicts} conflicto(s) resuelto(s)`);
           }
           if (result.authFailed) {
-            this.toast('⛔ Sesión nube vencida — reconfigurá en Ajustes para sincronizar', 'error', 8000);
+            this.toast('⛔ Sesión nube vencida — reconfigura en Ajustes para sincronizar', 'error', 8000);
             this.addSyncLog('⛔ Auto-sync: sesión nube vencida');
           }
           // v3.17.5 / P1-1: stuck-field warning (retry counter ceiling).
           if (result.permanentlyFailed > 0) {
             const names = (result.stuckFields || []).join(', ');
             this.toast(
-              `⚠ ${result.permanentlyFailed} campo(s) bloqueados: ${names} — usá "Reintentar fallidos" en Sincronización`,
+              `⚠ ${result.permanentlyFailed} campo(s) bloqueados: ${names} — usa "Reintentar fallidos" en Sincronización`,
               'warning',
               8000
             );
@@ -3251,7 +3251,7 @@ ${detailHTML}
       });
 
       if (!clientId) {
-        this.toast('Pegá el Client ID y tocá Conectar', 'warning');
+        this.toast('Pega el Client ID y toca Conectar', 'warning');
         return;
       }
       // Aggressive sanitization: strip ALL non-visible/non-ASCII characters
@@ -3504,7 +3504,7 @@ ${detailHTML}
       if (!gpsNav.currentPosition) {
         this._boundaryNoSignalTicks++;
         if (this._boundaryNoSignalTicks >= 5) {
-          this.toast('Sin senal GPS — espera o acercate a cielo abierto', 'warning');
+          this.toast('Sin senal GPS — espera o acércate a cielo abierto', 'warning');
           this._boundaryNoSignalTicks = 0;
         }
         return;
@@ -3909,7 +3909,7 @@ ${detailHTML}
             this.toast(`⚠ ${r.conflicts} muestra(s) en conflicto con otro técnico`, 'warning', 6000);
           }
           if (r && r.authFailed) {
-            this.toast('⛔ Sesión nube vencida — reconfigurá en Ajustes', 'error', 8000);
+            this.toast('⛔ Sesión nube vencida — reconfigura en Ajustes', 'error', 8000);
           }
         }).catch(e => {
           if (!String(e.message || '').includes('en progreso')) {
@@ -4870,7 +4870,7 @@ ${detailHTML}
           }
           // v3.17.4: visible auth failure — silent 401 was P1 audit finding.
           if (result.authFailed) {
-            this.toast('⛔ Sesión nube vencida — reconfigurá en Ajustes para sincronizar', 'error', 8000);
+            this.toast('⛔ Sesión nube vencida — reconfigura en Ajustes para sincronizar', 'error', 8000);
           }
           // v3.17.5: surface fields that hit the retry ceiling so the
           // técnico knows their work isn't reaching the dashboard and can
@@ -4879,7 +4879,7 @@ ${detailHTML}
             const names = (result.stuckFields || []).join(', ');
             const more = result.permanentlyFailed > (result.stuckFields || []).length;
             this.toast(
-              `⚠ ${result.permanentlyFailed} campo(s) bloqueados tras varios reintentos: ${names}${more ? '...' : ''} — usá "Reintentar fallidos" en Sincronización`,
+              `⚠ ${result.permanentlyFailed} campo(s) bloqueados tras varios reintentos: ${names}${more ? '...' : ''} — usa "Reintentar fallidos" en Sincronización`,
               'warning',
               8000
             );
@@ -5469,7 +5469,7 @@ async function pixAuthLogin() {
         showInstallScreen();
       }
     } else {
-      loginError.textContent = 'Credenciales incorrectas. Verificá usuario y contraseña.';
+      loginError.textContent = 'Credenciales incorrectas. Verifica usuario y contraseña.';
       loginError.style.display = 'block';
     }
   } catch (err) {
@@ -5479,7 +5479,7 @@ async function pixAuthLogin() {
     // "first login requires internet". Show them as-is; generic fallback otherwise.
     const msg = (err && err.message) || '';
     const isUserFacing = /Demasiados intentos|Primer inicio|Clave maestra|Acceso maestro/.test(msg);
-    loginError.textContent = isUserFacing ? msg : 'Error de conexión. Intentá nuevamente.';
+    loginError.textContent = isUserFacing ? msg : 'Error de conexión. Intenta nuevamente.';
     loginError.style.display = 'block';
   } finally {
     if (loginBtn) {

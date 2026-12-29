@@ -161,7 +161,7 @@ class PixDB {
 
   // Guard: ensure DB is initialized before any operation
   _ensureDB() {
-    if (!this.db) throw new Error('IndexedDB no inicializada — llamá pixDB.init() primero');
+    if (!this.db) throw new Error('IndexedDB no inicializada — llama pixDB.init() primero');
   }
 
   // Generic CRUD
@@ -360,7 +360,7 @@ class PixDB {
         await this._pruneSyncedFiles().catch(() => {});
       }
       if (est.quota && est.percentUsed >= 95) {
-        const err = new Error('Almacenamiento casi lleno. Liberá espacio o sincronizá a la nube.');
+        const err = new Error('Almacenamiento casi lleno. Libera espacio o sincroniza a la nube.');
         err.name = 'QuotaNearFull';
         err.estimate = est;
         throw err;
@@ -412,7 +412,7 @@ class PixDB {
       if (isQuota) {
         // Try one more prune, then rethrow with a friendly message
         await this._pruneSyncedFiles().catch(() => {});
-        const friendly = new Error('No hay espacio para guardar el archivo. Sincronizá a Drive/Cloud o liberá archivos viejos.');
+        const friendly = new Error('No hay espacio para guardar el archivo. Sincroniza a Drive/Cloud o libera archivos viejos.');
         friendly.name = 'QuotaExceededError';
         friendly.cause = e;
         throw friendly;

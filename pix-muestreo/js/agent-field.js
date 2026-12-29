@@ -85,7 +85,7 @@ class PixFieldAgent {
             <line x1="8" y1="23" x2="16" y2="23"/>
           </svg>
         </button>
-        <input type="text" class="field-agent-input" id="fieldAgentInput" placeholder="Preguntá..." onkeydown="if(event.key==='Enter')fieldAgent.sendMessage()">
+        <input type="text" class="field-agent-input" id="fieldAgentInput" placeholder="Pregunta..." onkeydown="if(event.key==='Enter')fieldAgent.sendMessage()">
         <button class="field-send-btn" onclick="fieldAgent.sendMessage()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
@@ -257,8 +257,8 @@ class PixFieldAgent {
         '- Los datos se guardan en IndexedDB local\n' +
         '- Las fotos se almacenan localmente\n' +
         '- GPS funciona sin conexión\n' +
-        '- Al volver a tener internet, sincronizá con el botón de sync\n\n' +
-        'Para mapas offline, pre-cargá los tiles antes de ir al campo.',
+        '- Al volver a tener internet, sincroniza con el botón de sync\n\n' +
+        'Para mapas offline, pre-carga los tiles antes de ir al campo.',
         'agent'
       );
       return;
@@ -299,7 +299,7 @@ class PixFieldAgent {
       '- Biocontrol, PGPR, bioestimulantes\n' +
       '- Plagas y enfermedades en campo\n' +
       '- Fenología por cultivo\n\n' +
-      'Preguntame lo que necesites o usá `/ayuda`.',
+      'Pregúntame lo que necesites o usa `/ayuda`.',
       'agent'
     );
   }
@@ -322,7 +322,7 @@ class PixFieldAgent {
           '- P: Variable según método (Mehlich/Resina)\n' +
           '- V%: Meta según cultivo (soja 50-60%, caña 60%)\n' +
           '- m%: >20% = toxicidad Al, encalado urgente\n\n' +
-          '**En campo notá:**\n' +
+          '**En campo nota:**\n' +
           '- Color del suelo (más oscuro = más MO)\n' +
           '- Textura al tacto (arenoso vs arcilloso)\n' +
           '- Presencia de grava, concreciones\n' +
@@ -357,7 +357,7 @@ class PixFieldAgent {
           '- Yeso: no altera pH, corrige subsuelo\n' +
           '- Fraccionar N en cobertura\n' +
           '- P en banda, K al voleo o en surco\n\n' +
-          'Para cálculos detallados, usá PIX Admin.',
+          'Para cálculos detallados, usa PIX Admin.',
           'agent'
         );
       }},
@@ -422,7 +422,7 @@ class PixFieldAgent {
           '**Caña:** Brotación → Macollaje → Gran crecimiento → Maduración\n' +
           '**Soja:** VE → VC → V1-Vn → R1(flor) → R3-R5(vaina) → R7-R8\n' +
           '**Maíz:** VE → V2-V6 → V8-V12 → VT(espiga) → R1-R6\n\n' +
-          '**En campo registrá:**\n' +
+          '**En campo registra:**\n' +
           '- Etapa fenológica actual del cultivo\n' +
           '- Altura de planta y cobertura estimada\n' +
           '- Síntomas visibles (clorosis, necrosis, plagas)\n' +
@@ -511,7 +511,7 @@ class PixFieldAgent {
         return;
       }
     }
-    this._addMessage('Preguntame sobre: N, P, K, Ca, Mg, S, B, Cu, Fe, Mn, Zn.', 'agent');
+    this._addMessage('Pregúntame sobre: N, P, K, Ca, Mg, S, B, Cu, Fe, Mn, Zn.', 'agent');
   }
 
   // ===== COMMANDS =====
@@ -528,7 +528,7 @@ class PixFieldAgent {
       case 'navegar': this._showNavigationHelp(); break;
       case 'offline': this._showOfflineStatus(); break;
       default:
-        this._addMessage(`Comando desconocido: \`/${command}\`. Usá \`/ayuda\`.`, 'agent');
+        this._addMessage(`Comando desconocido: \`/${command}\`. Usa \`/ayuda\`.`, 'agent');
     }
   }
 
@@ -542,7 +542,7 @@ class PixFieldAgent {
       '`/offline` — Estado del modo offline\n' +
       '`/voz` — Activar/desactivar voz\n' +
       '`/limpiar` — Limpiar chat\n\n' +
-      '**Skills agrícolas (preguntá directamente):**\n' +
+      '**Skills agrícolas (pregunta directamente):**\n' +
       '- Suelos, pH, nutrientes, fertilización, encalado\n' +
       '- Biocontrol, plagas, enfermedades, PGPR\n' +
       '- Inoculantes, bioestimulantes, consorcios\n' +
@@ -558,7 +558,7 @@ class PixFieldAgent {
   _showGPSStatus() {
     const gps = typeof gpsNav !== 'undefined' ? gpsNav : null;
     if (!gps) {
-      this._addMessage('GPS Manager no disponible. Verificá que la app esté correctamente cargada.', 'agent');
+      this._addMessage('GPS Manager no disponible. Verifica que la app esté correctamente cargada.', 'agent');
       return;
     }
 
@@ -582,14 +582,14 @@ class PixFieldAgent {
     msg += `Precisión: **${accuracy ? accuracy.toFixed(1) + 'm' : 'N/A'}**\n`;
     msg += `Warm-up: **${warmedUp ? 'Completo' : 'En progreso...'}**\n`;
     msg += `Estabilizado: **${stabilized ? 'Sí' : 'No'}**\n`;
-    msg += `Puede colectar: **${canCollect ? 'SÍ' : 'NO — esperá estabilización'}**\n`;
+    msg += `Puede colectar: **${canCollect ? 'SÍ' : 'NO — espera estabilización'}**\n`;
 
     if (pos) {
       msg += `\nCoord: ${pos.lat.toFixed(6)}, ${pos.lng.toFixed(6)}`;
     }
 
     if (!canCollect && pos) {
-      msg += '\n\n**Consejo:** Mantené el celular quieto en posición elevada y esperá a que se estabilice la señal.';
+      msg += '\n\n**Consejo:** Mantén el celular quieto en posición elevada y espera a que se estabilice la señal.';
     }
 
     this._addMessage(msg, 'agent');
@@ -601,11 +601,11 @@ class PixFieldAgent {
     this._addMessage(
       '**Guía de Colecta de Muestras:**\n\n' +
       '**1. Antes de colectar:**\n' +
-      '- Verificá que el GPS esté estabilizado (`/gps`)\n' +
+      '- Verifica que el GPS esté estabilizado (`/gps`)\n' +
       '- Limpiá el barreno entre puntos\n' +
-      '- Confirmá la profundidad según el cultivo\n\n' +
+      '- Confirma la profundidad según el cultivo\n\n' +
       '**2. En cada punto:**\n' +
-      '- Esperá señal GPS verde (precisión < 5m)\n' +
+      '- Espera señal GPS verde (precisión < 5m)\n' +
       '- Limpiar hojarasca/residuos de la superficie\n' +
       '- Insertar barreno a la profundidad definida\n' +
       '- Tomar 10-15 sub-muestras en zigzag\n' +
@@ -631,12 +631,12 @@ class PixFieldAgent {
       'En el mapa de PIX Muestreo:\n' +
       '- Los puntos pendientes aparecen como marcadores\n' +
       '- Tu posición se muestra con un punto azul\n' +
-      '- Tocá un marcador para ver distancia y dirección\n\n' +
+      '- Toca un marcador para ver distancia y dirección\n\n' +
       '**Tips:**\n' +
-      '- Activá la brújula del celular para orientarte\n' +
+      '- Activa la brújula del celular para orientarte\n' +
       '- Caminá hacia el punto hasta estar a <5m\n' +
-      '- Esperá que el GPS se estabilice antes de colectar\n' +
-      '- Usá referencias visuales del terreno (árboles, caminos)',
+      '- Espera que el GPS se estabilice antes de colectar\n' +
+      '- Usa referencias visuales del terreno (árboles, caminos)',
       'agent'
     );
   }
@@ -734,7 +734,7 @@ class PixFieldAgent {
 
     // Alert if GPS lost
     if (gps.currentPosition && gps.currentPosition.accuracy > 50) {
-      this._addSystemMessage('Advertencia: Precisión GPS degradada (>' + Math.round(gps.currentPosition.accuracy) + 'm). Buscá un área abierta.');
+      this._addSystemMessage('Advertencia: Precisión GPS degradada (>' + Math.round(gps.currentPosition.accuracy) + 'm). Busca un área abierta.');
     }
   }
 

@@ -163,7 +163,7 @@ class PixAdminAgent {
             <line x1="8" y1="23" x2="16" y2="23"/>
           </svg>
         </button>
-        <input type="text" class="agent-input" id="agentInput" placeholder="Preguntá al agente..." onkeydown="if(event.key==='Enter')pixAgent.sendMessage()">
+        <input type="text" class="agent-input" id="agentInput" placeholder="Pregunta al agente..." onkeydown="if(event.key==='Enter')pixAgent.sendMessage()">
         <button class="agent-send-btn" onclick="pixAgent.sendMessage()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
@@ -338,7 +338,7 @@ class PixAdminAgent {
         this._addMessage('Hola Nilton! Soy PIX Agent, tu asistente de agricultura de precisión con acceso a todos los módulos especializados. ¿En qué puedo ayudarte hoy?', 'agent');
       }},
       { keys: ['email', 'correo', 'gmail', 'mail'], fn: () => {
-        this._addMessage('**Monitoreo de Email:**\n- Puedo revisar tu correo configurado para detectar resultados de IBRA\n- También monitoreo comunicación con clientes\n- Usá `/check-email` para verificar ahora', 'agent');
+        this._addMessage('**Monitoreo de Email:**\n- Puedo revisar tu correo configurado para detectar resultados de IBRA\n- También monitoreo comunicación con clientes\n- Usa `/check-email` para verificar ahora', 'agent');
       }},
       { keys: ['reporte', 'informe', 'report', 'generar informe', 'protocolo', 'pdf', 'documento'], fn: () => this._skillWorkflow(text) },
 
@@ -433,7 +433,7 @@ class PixAdminAgent {
       '- Derivados: CTC, SB, V%, m%\n' +
       '- Textura: arcilla, arena, limo\n\n' +
       '**Cultivos soportados:** Caña, soja, maíz, sorgo, girasol, chía, tomate, pimentón, papa, maracuyá, palta.\n\n' +
-      'Cargá tus datos en **Análisis de Suelo > Entrada de Datos** o importá CSV de IBRA.',
+      'Carga tus datos en **Análisis de Suelo > Entrada de Datos** o importa CSV de IBRA.',
       'agent'
     );
   }
@@ -451,7 +451,7 @@ class PixAdminAgent {
       '**Efecto sobre nutrientes:**\n' +
       '- pH bajo → Mayor disponibilidad de Fe, Mn, Cu, Zn, pero toxicidad Al\n' +
       '- pH alto → Mayor disponibilidad de Mo, pero bloqueo de P y micros\n\n' +
-      'Para corregir pH, usá `/encalado` o consultame sobre cálculo de cal.',
+      'Para corregir pH, usa `/encalado` o consúltame sobre cálculo de cal.',
       'agent'
     );
   }
@@ -573,7 +573,7 @@ class PixAdminAgent {
       '- C2-S1: Salinidad media (aceptable)\n' +
       '- C3-S2: Alta salinidad (restricciones)\n' +
       '- C4-S4: Muy alta salinidad y sodio (inaceptable)\n\n' +
-      'Para análisis completo, cargá los datos de agua en la sección correspondiente.',
+      'Para análisis completo, carga los datos de agua en la sección correspondiente.',
       'agent'
     );
   }
@@ -596,7 +596,7 @@ class PixAdminAgent {
       '- Soja: Tercera hoja trifoliada, R1-R2\n' +
       '- Maíz: Hoja opuesta y debajo de la espiga, VT-R1\n' +
       '- Tomate: 4ª hoja desde el ápice, inicio floración\n\n' +
-      'Cargá datos en **Análisis Foliar** para diagnóstico automático.',
+      'Carga datos en **Análisis Foliar** para diagnóstico automático.',
       'agent'
     );
   }
@@ -624,7 +624,7 @@ class PixAdminAgent {
       '- N + Mo mejora fijación biológica\n' +
       '- P + micorrizas mejora absorción\n' +
       '- Ca + B mejora pared celular\n\n' +
-      'Revisá el módulo **Relaciones** en Análisis de Suelo para gráficos detallados.',
+      'Revisa el módulo **Relaciones** en Análisis de Suelo para gráficos detallados.',
       'agent'
     );
   }
@@ -649,7 +649,7 @@ class PixAdminAgent {
       '**Eficiencias de absorción (referencia):**\n' +
       '- N: 50-70%, P: 20-30%, K: 60-80%\n' +
       '- Ca: 30-40%, Mg: 30-40%, S: 40-60%\n\n' +
-      'Configurá el cultivo y la meta en el Dashboard, cargá análisis de suelo, y accedé a **Correcciones y Enmiendas**.',
+      'Configurá el cultivo y la meta en el Dashboard, carga análisis de suelo, y accede a **Correcciones y Enmiendas**.',
       'agent'
     );
   }
@@ -697,7 +697,7 @@ class PixAdminAgent {
       '**UGDs (Unidades de Gestión Diferenciada):**\n' +
       '- Subdivisión de zonas de manejo por variable limitante\n' +
       '- Permite prescripción sitio-específica\n\n' +
-      'Accedé desde **Mapas GIS > Zonas de Manejo** (5 pasos wizard).',
+      'Accede desde **Mapas GIS > Zonas de Manejo** (5 pasos wizard).',
       'agent'
     );
   }
@@ -798,7 +798,7 @@ class PixAdminAgent {
       '- Cal/Yeso, Fertilizantes (NPK, urea, MAP, KCl)\n' +
       '- Semillas (densidad variable)\n' +
       '- Agroquímicos (herbicidas, fungicidas)\n\n' +
-      'Accedé desde **Mapas GIS > Prescripción VRT**.',
+      'Accede desde **Mapas GIS > Prescripción VRT**.',
       'agent'
     );
   }
@@ -821,7 +821,7 @@ class PixAdminAgent {
       '- GeoJSON → GIS desktop\n' +
       '- CSV → Excel / PIX Muestreo\n\n' +
       '**App de campo:** PIX Muestreo para navegación, colecta y georreferenciación.\n' +
-      'Accedé desde **Mapas GIS > Puntos de Muestreo**.',
+      'Accede desde **Mapas GIS > Puntos de Muestreo**.',
       'agent'
     );
   }
@@ -848,7 +848,7 @@ class PixAdminAgent {
       '- Importar CSV de IBRA → auto-rellenar análisis\n' +
       '- Exportar puntos PIX → compatible con DataFarm Coleta\n' +
       '- Monitoreo email para resultados IBRA automáticos\n\n' +
-      'Usá `/importar-ibra` para cargar resultados de laboratorio.',
+      'Usa `/importar-ibra` para cargar resultados de laboratorio.',
       'agent'
     );
   }
@@ -1079,7 +1079,7 @@ class PixAdminAgent {
       }
     }
 
-    this._addMessage('Preguntame sobre un nutriente específico: N, P, K, Ca, Mg, S, B, Cu, Fe, Mn, Zn, Mo, Cl.', 'agent');
+    this._addMessage('Pregúntame sobre un nutriente específico: N, P, K, Ca, Mg, S, B, Cu, Fe, Mn, Zn, Mo, Cl.', 'agent');
   }
 
   // ===== SKILL: Interpolación =====
@@ -1127,7 +1127,7 @@ class PixAdminAgent {
       '**Exportación:**\n' +
       '- PDF profesional (desde módulo Informes)\n' +
       '- Datos adjuntos: mapas, tablas, gráficos\n\n' +
-      'Accedé a **Informes** en el menú lateral para generar documentos.',
+      'Accede a **Informes** en el menú lateral para generar documentos.',
       'agent'
     );
   }
@@ -1153,7 +1153,7 @@ class PixAdminAgent {
       '**Gestión:**\n' +
       '- Contratos, contenido agro, web, DataFarm/IBRA\n' +
       '- Documentos profesionales Pixadvisor\n\n' +
-      'Preguntame directamente o usá `/ayuda` para comandos.';
+      'Pregúntame directamente o usa `/ayuda` para comandos.';
   }
 
   // ===== COMMANDS =====
@@ -1185,7 +1185,7 @@ class PixAdminAgent {
         break;
 
       case 'auto-rellenar':
-        this._addMessage('Para auto-rellenar, primero importá un CSV de IBRA con `/importar-ibra`. Los datos se cargarán automáticamente en el formulario de análisis de suelo.', 'agent');
+        this._addMessage('Para auto-rellenar, primero importa un CSV de IBRA con `/importar-ibra`. Los datos se cargarán automáticamente en el formulario de análisis de suelo.', 'agent');
         break;
 
       case 'limpiar':
@@ -1284,7 +1284,7 @@ class PixAdminAgent {
         break;
 
       default:
-        this._addMessage(`Comando desconocido: \`/${command}\`. Usá \`/ayuda\` para ver los comandos disponibles.`, 'agent');
+        this._addMessage(`Comando desconocido: \`/${command}\`. Usa \`/ayuda\` para ver los comandos disponibles.`, 'agent');
     }
   }
 
@@ -1299,7 +1299,7 @@ class PixAdminAgent {
       '`/validar` `/resumen` `/exportar`\n' +
       '`/workflow` — Ejecutar TODO automático\n' +
       '`/automatizar` — Ver lista completa\n\n' +
-      '**Skills especializados (preguntá directamente):**\n' +
+      '**Skills especializados (pregunta directamente):**\n' +
       '- **Suelos:** pH, CTC, V%, MO, textura, salinidad, agua de riego\n' +
       '- **Foliar:** DRIS, IBN, CND, Sufficiency, relaciones\n' +
       '- **Nutrientes:** N, P, K, Ca, Mg, S, B, Cu, Fe, Mn, Zn, Mo\n' +
@@ -1477,7 +1477,7 @@ class PixAdminAgent {
           rows = this._parseCSV(await file.text());
         } else if (ext === 'xlsx' || ext === 'xls') {
           if (typeof XLSX === 'undefined') {
-            this._addMessage('Error: librería XLSX no disponible. Recargá la página.', 'agent');
+            this._addMessage('Error: librería XLSX no disponible. Recarga la página.', 'agent');
             return;
           }
           const data = await file.arrayBuffer();
@@ -1486,7 +1486,7 @@ class PixAdminAgent {
           rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' })
             .map(r => r.map(c => String(c).trim()));
         } else {
-          this._addMessage('Formato no soportado. Usá CSV o Excel (.xlsx).', 'agent');
+          this._addMessage('Formato no soportado. Usa CSV o Excel (.xlsx).', 'agent');
           return;
         }
 
@@ -1497,7 +1497,7 @@ class PixAdminAgent {
 
         const result = this._processIbraData(rows);
         if (result.samples.length === 0) {
-          this._addMessage('No se pudieron extraer datos de análisis del archivo. Verificá que sea un resultado de laboratorio IBRA.', 'agent');
+          this._addMessage('No se pudieron extraer datos de análisis del archivo. Verifica que sea un resultado de laboratorio IBRA.', 'agent');
           return;
         }
 
@@ -1625,7 +1625,7 @@ class PixAdminAgent {
 
   autoFillSoilFromIbra() {
     if (!this._pendingIbraData || !this._pendingIbraData.samples.length) {
-      this._addMessage('No hay datos IBRA pendientes. Importá un archivo primero.', 'agent');
+      this._addMessage('No hay datos IBRA pendientes. Importa un archivo primero.', 'agent');
       return;
     }
 
@@ -1676,14 +1676,14 @@ class PixAdminAgent {
       `**Auto-rellenado completado:**\n` +
       `${filled} campos completados en el formulario de análisis de suelo.\n` +
       `${this._pendingIbraData.samples.length > 1 ? `Quedan ${this._pendingIbraData.samples.length - 1} muestras adicionales.` : ''}\n` +
-      `Revisá los valores y ajustá si es necesario.`,
+      `Revisa los valores y ajusta si es necesario.`,
       'agent'
     );
 
     // If multiple samples, store remaining
     if (this._pendingIbraData.samples.length > 1) {
       this._pendingIbraData.samples.shift();
-      this._addMessage(`Usá \`/siguiente-muestra\` para cargar la próxima muestra.`, 'agent');
+      this._addMessage(`Usa \`/siguiente-muestra\` para cargar la próxima muestra.`, 'agent');
     } else {
       this._pendingIbraData = null;
     }
@@ -1712,7 +1712,7 @@ class PixAdminAgent {
       '- Correo de soporte — Comunicación clientes\n\n' +
       'Para activar el monitoreo automático de email, el agente necesita acceso a la API de Gmail. ' +
       'Esto se configura mediante los conectores MCP disponibles en el entorno.\n\n' +
-      'Mientras tanto, podés importar manualmente los CSV que recibás de IBRA con `/importar-ibra`.',
+      'Mientras tanto, puedes importar manualmente los CSV que recibás de IBRA con `/importar-ibra`.',
       'agent'
     );
   }
@@ -1749,14 +1749,14 @@ class PixAdminAgent {
       const btn = document.getElementById('agentVoiceBtn');
       if (btn) btn.classList.remove('listening');
       if (event.error !== 'no-speech') {
-        this._addMessage(`Error de voz: ${event.error}. Intentá de nuevo.`, 'agent', 'system');
+        this._addMessage(`Error de voz: ${event.error}. Intenta de nuevo.`, 'agent', 'system');
       }
     };
   }
 
   toggleVoice() {
     if (!this.recognition) {
-      this._addMessage('Reconocimiento de voz no disponible en este navegador. Usá Chrome para mejor compatibilidad.', 'agent');
+      this._addMessage('Reconocimiento de voz no disponible en este navegador. Usa Chrome para mejor compatibilidad.', 'agent');
       return;
     }
 
@@ -1769,9 +1769,9 @@ class PixAdminAgent {
         this.isListening = true;
         const btn = document.getElementById('agentVoiceBtn');
         if (btn) btn.classList.add('listening');
-        this._addMessage('Escuchando... hablá ahora.', 'agent', 'system');
+        this._addMessage('Escuchando... habla ahora.', 'agent', 'system');
       } catch (e) {
-        this._addMessage('No se pudo iniciar el micrófono. Verificá los permisos.', 'agent');
+        this._addMessage('No se pudo iniciar el micrófono. Verifica los permisos.', 'agent');
       }
     }
   }
@@ -1860,7 +1860,7 @@ class PixAdminAgent {
     // Read current form data
     const data = app.getSoilFormData ? app.getSoilFormData() : app.soilData;
     if (!data || Object.keys(data).length < 3) {
-      this._addMessage('No hay suficientes datos de suelo cargados. Usá `/demo-suelo` para cargar datos de ejemplo o importá un CSV de IBRA.', 'agent');
+      this._addMessage('No hay suficientes datos de suelo cargados. Usa `/demo-suelo` para cargar datos de ejemplo o importa un CSV de IBRA.', 'agent');
       return;
     }
 
@@ -1874,7 +1874,7 @@ class PixAdminAgent {
       `Cultivo: **${app.cropId}**\n` +
       `Parámetros analizados: **${Object.keys(data).length}**\n\n` +
       'La interpretación detallada se muestra en la vista actual.\n' +
-      'Revisá también **Relaciones** (`/navegar relaciones`) y **Correcciones** (`/navegar correcciones`).',
+      'Revisa también **Relaciones** (`/navegar relaciones`) y **Correcciones** (`/navegar correcciones`).',
       'agent'
     );
   }
@@ -1885,7 +1885,7 @@ class PixAdminAgent {
 
     const data = app.getLeafFormData ? app.getLeafFormData() : app.leafData;
     if (!data || Object.keys(data).length < 3) {
-      this._addMessage('No hay suficientes datos foliares. Usá `/demo-foliar` para cargar datos de ejemplo.', 'agent');
+      this._addMessage('No hay suficientes datos foliares. Usa `/demo-foliar` para cargar datos de ejemplo.', 'agent');
       return;
     }
 
@@ -1906,7 +1906,7 @@ class PixAdminAgent {
 
     const soilData = app.soilData || {};
     if (Object.keys(soilData).length < 3) {
-      this._addMessage('No hay datos suficientes para generar un informe. Cargá análisis de suelo primero.\n\nFlujo rápido:\n1. `/demo-suelo` (cargar datos)\n2. `/interpretar` (analizar)\n3. `/reporte` (generar informe)', 'agent');
+      this._addMessage('No hay datos suficientes para generar un informe. Carga análisis de suelo primero.\n\nFlujo rápido:\n1. `/demo-suelo` (cargar datos)\n2. `/interpretar` (analizar)\n3. `/reporte` (generar informe)', 'agent');
       return;
     }
 
@@ -1918,7 +1918,7 @@ class PixAdminAgent {
       '- Relaciones entre nutrientes\n' +
       '- Recomendaciones de corrección\n' +
       '- Enmiendas y fertilización\n\n' +
-      'Para exportar como PDF, usá el botón de impresión en la vista de informe.',
+      'Para exportar como PDF, usa el botón de impresión en la vista de informe.',
       'agent'
     );
   }
@@ -1982,7 +1982,7 @@ class PixAdminAgent {
       app.showView(viewId);
       this._addMessage(`Navegando a **${dest}**.`, 'agent');
     } else {
-      this._addMessage(`Vista "${dest}" no encontrada. Usá \`/navegar\` sin parámetros para ver las opciones.`, 'agent');
+      this._addMessage(`Vista "${dest}" no encontrada. Usa \`/navegar\` sin parámetros para ver las opciones.`, 'agent');
     }
   }
 
@@ -1991,7 +1991,7 @@ class PixAdminAgent {
     if (!app) { this._addMessage('Error: PIX Admin no disponible.', 'agent'); return; }
 
     if (!cropName) {
-      this._addMessage('Usá `/cultivo [nombre]`. Ej: `/cultivo soja`, `/cultivo maiz`, `/cultivo cana`.', 'agent');
+      this._addMessage('Usa `/cultivo [nombre]`. Ej: `/cultivo soja`, `/cultivo maiz`, `/cultivo cana`.', 'agent');
       return;
     }
 
@@ -2055,7 +2055,7 @@ class PixAdminAgent {
 
   autoNextSample() {
     if (!this._pendingIbraData || !this._pendingIbraData.samples.length) {
-      this._addMessage('No hay muestras IBRA pendientes. Importá un archivo con `/importar-ibra`.', 'agent');
+      this._addMessage('No hay muestras IBRA pendientes. Importa un archivo con `/importar-ibra`.', 'agent');
       return;
     }
     this.autoFillSoilFromIbra();
@@ -2165,10 +2165,10 @@ class PixAdminAgent {
 
     this._addMessage(
       '**Registro de Cliente:**\n\n' +
-      'Completá los datos del cliente en el formulario.\n\n' +
-      'También podés decirme los datos y los cargo automáticamente:\n' +
+      'Completa los datos del cliente en el formulario.\n\n' +
+      'También puedes decirme los datos y los cargo automáticamente:\n' +
       '"Registrar cliente Juan Pérez, hacienda San Miguel, Departamento Central"\n\n' +
-      'O usá los comandos rápidos:\n' +
+      'O usa los comandos rápidos:\n' +
       '`/cliente nombre: Juan Pérez`\n' +
       '`/propiedad nombre: San Miguel, ubicacion: Central`',
       'agent'
@@ -2206,7 +2206,7 @@ class PixAdminAgent {
       `- Ubicación: ${app.clientData.ubicacion || '—'}\n` +
       `- Lote: ${app.clientData.lote || '—'}\n` +
       `- Área: ${app.clientData.area || '—'}\n\n` +
-      'Podés actualizar los datos con:\n' +
+      'Puedes actualizar los datos con:\n' +
       '`/set-cliente nombre=Juan, propiedad=San Miguel, ubicacion=Central, lote=A1, area=50`',
       'agent'
     );

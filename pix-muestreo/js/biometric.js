@@ -72,7 +72,7 @@
       if (avail === 'no-enrolled') {
         // Device has a sensor but user never enrolled — also allow, but
         // surface a one-time warning via toast if we have it.
-        try { if (typeof app !== 'undefined' && app.toast) app.toast('Activá la huella en Ajustes para más seguridad', 'warning'); } catch (_) {}
+        try { if (typeof app !== 'undefined' && app.toast) app.toast('Activa la huella en Ajustes para más seguridad', 'warning'); } catch (_) {}
         return true;
       }
       return new Promise((resolve, reject) => {
@@ -80,8 +80,8 @@
         try {
           window.PixBiometric.prompt(
             tag,
-            (opts && opts.title) || 'Confirmá tu identidad',
-            (opts && opts.subtitle) || 'Usá tu huella o rostro para continuar'
+            (opts && opts.title) || 'Confirma tu identidad',
+            (opts && opts.subtitle) || 'Usa tu huella o rostro para continuar'
           );
         } catch (e) {
           PENDING.delete(tag);

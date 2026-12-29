@@ -464,7 +464,7 @@ class PixAdmin {
         </div>
         <p style="font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.5">
           La clave maestra permite acceso admin con cualquier email/nombre.
-          Solo vos debes conocerla. Si la olvidas, podes resetearla aqui.
+          Solo tú debes conocerla. Si la olvidas, podes resetearla aqui.
         </p>
       </div>
 

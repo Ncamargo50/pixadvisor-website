@@ -4,7 +4,7 @@
 
 // App version constant — used by registerDevice() for fleet tracking
 // IMPORTANT: Keep APP_VERSION in sync with CACHE_NAME in sw.js
-const APP_VERSION = 'pix-muestreo-v70';
+const APP_VERSION = 'pix-muestreo-v71';
 
 // Bound the number of retry attempts per field across app sessions. Without
 // this, a field with a permanent failure (corrupt schema, oversize payload,
@@ -401,7 +401,7 @@ class PixCloud {
         // in Ajustes), so it makes no sense to count this against retries.
         if (e.status === 401 || e.status === 403 || /401|403|unauthorized|forbidden|JWT/i.test(String(e.message || ''))) {
           authFailed = true;
-          this._lastSyncError = 'AUTH_EXPIRED: Sesión Supabase vencida o sin permisos — reconfigurá la nube en Ajustes';
+          this._lastSyncError = 'AUTH_EXPIRED: Sesión Supabase vencida o sin permisos — reconfigura la nube en Ajustes';
           // Don't increment counter on auth issues — that's a configuration
           // problem, not a per-field problem. Once cloud is reconfigured,
           // the existing samples should sync normally.

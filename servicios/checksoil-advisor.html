@@ -3,32 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Análisis de suelo completo con interpretación por cultivo y recomendación de fertilización">
-  <title>CheckSoil Advisor — Pixadvisor</title>
+  <meta name="description" content="Muestreo de suelo dirigido por ambientes, análisis de laboratorio e interpretación por cultivo con recomendación de enmiendas y fertilización.">
+  <title>Análisis de suelo y muestreo georreferenciado | CheckSoil Advisor — Pixadvisor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Public+Sans:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Public+Sans:wght@400;500;700&display=swap"></noscript>
   <link rel="canonical" href="https://pixadvisor.network/servicios/checksoil-advisor.html">
-  <meta property="og:title" content="CheckSoil Advisor — Pixadvisor Agricultura de Precisión">
-  <meta property="og:description" content="Análisis de suelo completo con interpretación por cultivo y recomendación de fertilización">
+  <link rel="alternate" hreflang="es" href="https://pixadvisor.network/servicios/checksoil-advisor.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://pixadvisor.network/pt/servicios/checksoil-advisor.html">
+  <link rel="alternate" hreflang="x-default" href="https://pixadvisor.network/servicios/checksoil-advisor.html">
+  <meta name="twitter:image" content="https://pixadvisor.network/img/og-cover.jpg">
+  <meta property="og:title" content="Análisis de suelo y muestreo georreferenciado | CheckSoil Advisor">
+  <meta property="og:description" content="Muestreo de suelo dirigido por ambientes, análisis de laboratorio e interpretación por cultivo con recomendación de enmiendas y fertilización.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://pixadvisor.network/img/logo.png">
+  <meta property="og:image" content="https://pixadvisor.network/img/og-cover.jpg">
   <meta property="og:url" content="https://pixadvisor.network/servicios/checksoil-advisor.html">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CheckSoil Advisor — Pixadvisor">
-  <meta name="twitter:description" content="Análisis de suelo completo con interpretación por cultivo y recomendación de fertilización">
+  <meta name="twitter:title" content="Análisis de suelo y muestreo georreferenciado | CheckSoil Advisor">
+  <meta name="twitter:description" content="Muestreo de suelo dirigido por ambientes, análisis de laboratorio e interpretación por cultivo con recomendación de enmiendas y fertilización.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "CheckSoil Advisor",
     "provider": { "@type": "Organization", "name": "Pixadvisor", "url": "https://pixadvisor.network" },
-    "description": "Análisis de suelo completo con interpretación por cultivo y recomendación de fertilización",
+    "description": "Muestreo de suelo dirigido por ambientes, análisis de laboratorio e interpretación por cultivo con recomendación de enmiendas y fertilización.",
     "url": "https://pixadvisor.network/servicios/checksoil-advisor.html"
   }
   </script>
-  <link rel="icon" type="image/png" href="../img/logo.png">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
   <meta property="og:site_name" content="Pixadvisor">
   <meta property="og:locale" content="es_BO">
   <meta property="og:locale:alternate" content="pt_BR">
@@ -53,12 +57,12 @@
       <a href="/#services" data-lang-pt>Serviços</a>
       <a href="/#technology" data-lang-es>Tecnología</a>
       <a href="/#technology" data-lang-pt>Tecnologia</a>
-      <a href="/#apps"><span data-lang-es>OnFarm</span><span data-lang-pt>OnFarm</span></a>
+      <a href="/servicios/onfarm-biofabricas.html"><span data-lang-es>OnFarm</span><span data-lang-pt>OnFarm</span></a>
       <a href="https://wa.me/59172149171?text=Hola%2C%20quiero%20información%20sobre%20CheckSoil%20Advisor" target="_blank" rel="noopener" class="nav-cta" data-lang-es>Contacto</a>
       <a href="https://wa.me/59172149171?text=Olá%2C%20quero%20informações%20sobre%20CheckSoil%20Advisor" target="_blank" rel="noopener" class="nav-cta" data-lang-pt>Contato</a>
       <div class="lang-switcher">
-        <button onclick="setLanguage('es')" class="active" id="btn-es">ES</button>
-        <button onclick="setLanguage('pt')" id="btn-pt">PT</button>
+        <button onclick="goLanguage('es')" class="active" id="btn-es">ES</button>
+        <button onclick="goLanguage('pt')" id="btn-pt">PT</button>
       </div>
     </div>
   </div>
@@ -201,6 +205,10 @@
 </a>
 
 <script>
+function goLanguage(lang) {
+  try { localStorage.setItem('pixadvisor-lang', lang); } catch (e) {}
+  location.href = (lang === 'pt' ? '/pt' : '') + '/servicios/checksoil-advisor.html';
+}
 function setLanguage(lang) {
   document.documentElement.lang = lang;
   document.getElementById('btn-es').classList.toggle('active', lang === 'es');
